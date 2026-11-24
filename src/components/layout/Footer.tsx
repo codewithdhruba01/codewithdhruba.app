@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   GithubIcon,
@@ -9,13 +8,6 @@ import {
   BlueskyLine,
   CodepenIcon,
 } from '../icons/SocialIcons';
-import { commentService } from '../../lib/supabase';
-
-const getOrdinalSuffix = (n: number) => {
-  const s = ['th', 'st', 'nd', 'rd'];
-  const v = n % 100;
-  return s[(v - 20) % 10] || s[v] || s[0];
-};
 
 const navigateLinks = [
   { name: 'Home', href: '/' },
@@ -72,8 +64,6 @@ const socialLinks = [
 ];
 
 const Footer = () => {
-  const [visitorCount, setVisitorCount] = useState<number | null>(null);
-
   // Play click audio sound from public/Audio/
   const playClickSound = () => {
     const audio = new Audio('/Audio/link_sound.mp3');
@@ -81,51 +71,6 @@ const Footer = () => {
     audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
   };
 
-  useEffect(() => {
-    let isMounted = true;
-
-    const handleVisitorCount = async () => {
-      try {
-        // Clear old permanent localStorage lock from earlier implementations
-        if (localStorage.getItem('site_visited')) {
-          localStorage.removeItem('site_visited');
-        }
-
-        const sessionKey = 'site_visited_session';
-        const hasVisited = sessionStorage.getItem(sessionKey);
-
-        let count: number;
-        if (!hasVisited) {
-          // Increment the view count for the entire site on new visit session
-          count = await commentService.incrementSiteViews('main-site');
-          sessionStorage.setItem(sessionKey, 'true');
-        } else {
-          // Fetch current count for active session
-          count = await commentService.getSiteViews('main-site');
-        }
-
-        if (isMounted && typeof count === 'number') {
-          setVisitorCount(count);
-        }
-      } catch (error) {
-        console.warn('Error handling visitor count:', error);
-      }
-    };
-
-    handleVisitorCount();
-
-    // Listen for live visitor count updates via Supabase Realtime
-    const unsubscribe = commentService.subscribeToSiteViews('main-site', (newCount) => {
-      if (isMounted) {
-        setVisitorCount(newCount);
-      }
-    });
-
-    return () => {
-      isMounted = false;
-      unsubscribe();
-    };
-  }, []);
   return (
     <footer className="bg-background pt-20 pb-16 relative">
       {/* Top Gradient Line */}
@@ -214,26 +159,10 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 relative flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+        <div className="mt-12 pt-8 relative flex items-center justify-center text-center">
           <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-border to-transparent"></div>
           <p className="text-muted-foreground text-sm font-hanken">
             © 2026 Dhrubaraj Pati. All rights reserved.
-          </p>
-          <p className="text-muted-foreground text-sm font-hanken">
-            You're the{' '}
-            {visitorCount !== null ? (
-              <>
-                <span className="text-foreground font-medium">
-                  {visitorCount.toLocaleString()}
-                  <sup className="text-[10px] opacity-80 ml-0.5">
-                    {getOrdinalSuffix(visitorCount)}
-                  </sup>
-                </span>
-                {' '}visitor to my website.
-              </>
-            ) : (
-              'Loading...'
-            )}
           </p>
         </div>
       </div>
