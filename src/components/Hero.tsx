@@ -131,7 +131,7 @@ const Hero = () => {
               loading="eager"
             />
             <motion.img
-              src="/assets/avater.webp"
+              src="/assets/Monochrome.webp"
               alt="Dhrubaraj Pati"
               initial={false}
               animate={{
@@ -187,7 +187,7 @@ const Hero = () => {
                 </TooltipContent>
               </Tooltip>
             </h2>
-            <p className="mt-1.5 font-hanken text-[16px] sm:text-[15px] md:text-[14px] leading-[22px] md:leading-[20px] tracking-normal text-muted-foreground">
+            <p className="mt-1.5 font-hanken text-[16px] sm:text-[15px] md:text-[16px] leading-[22px] md:leading-[20px] tracking-normal text-muted-foreground">
               engineer • developer • builder
             </p>
           </div>
@@ -357,7 +357,7 @@ const Hero = () => {
             className="flex items-center gap-2 sm:gap-1.5 px-4 py-2.5 sm:px-3.5 sm:py-2 font-hanken rounded-lg bg-neutral-800 dark:bg-foreground hover:bg-zinc-700 dark:hover:bg-foreground/90 text-white dark:text-background font-medium text-sm sm:text-xs transition-all duration-200 shadow-sm"
           >
             <img
-              src={avatarTheme === 'logo' ? '/assets/avaterlogo.webp' : '/assets/avater.webp'}
+              src={avatarTheme === 'logo' ? '/assets/avaterlogo.webp' : '/assets/Monochrome.webp'}
               alt="Avatar"
               className="w-[18px] h-[18px] sm:w-4 sm:h-4 rounded-full object-cover"
             />

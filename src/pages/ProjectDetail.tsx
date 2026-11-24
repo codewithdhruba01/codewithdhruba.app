@@ -54,7 +54,7 @@ const ProjectDetail = () => {
         <ScrollReveal>
           <Link
             to="/projects"
-            className="inline-block text-muted-foreground hover:text-foreground transition-colors text-sm font-hanken mb-12"
+            className="inline-block text-muted-foreground hover:text-foreground transition-colors text-sm md:text-base font-hanken mb-8"
           >
             Back to projects
           </Link>
