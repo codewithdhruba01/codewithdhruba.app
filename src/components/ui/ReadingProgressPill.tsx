@@ -76,7 +76,7 @@ export default function ReadingProgressPill({ postTitle, isHidden = false }: Rea
           animate={{ opacity: 1, y: 0, x: '-50%' }}
           exit={{ opacity: 0, y: 55, x: '-50%' }}
           transition={{ type: 'spring', damping: 26, stiffness: 210 }}
-          className="fixed bottom-8 left-1/2 z-50 flex items-center gap-3 px-5 py-2.5 rounded-full bg-card/95 backdrop-blur-md border border-border shadow-2xl w-[283px]"
+          className="fixed bottom-8 left-1/2 z-50 flex items-center gap-3 px-5 py-2.5 rounded-full bg-card/95 backdrop-blur-md shadow-2xl w-[283px]"
         >
           {/* Dot on the left */}
           <span className="w-2 h-2 rounded-full bg-foreground shrink-0 block" />

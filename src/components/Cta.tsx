@@ -24,17 +24,16 @@ const Cta = () => {
       <div className="max-w-[690px] mx-auto w-full px-6">
         <div className="pt-0">
           <ScrollReveal>
-            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-muted/70 dark:bg-muted/30 backdrop-blur-2xl border border-border/60 dark:border-border/40 p-1 sm:p-2.5 shadow-xl mx-auto w-full">
-              
-              <div className="relative rounded-xl sm:rounded-2xl border border-border/60 dark:border-border/30 bg-card/80 dark:bg-card/40 px-3 py-5 sm:px-8 sm:py-8 flex flex-col items-center text-center overflow-hidden">
+            <div className="cta-double-border-outer">
+              <div className="cta-double-border-inner px-4 py-8 sm:px-10 sm:py-12 flex flex-col items-center text-center">
                 
                 <div className="relative z-10 flex flex-col items-center">
-                  <h2 className="text-lg sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground font-bricolage leading-tight">
+                  <h2 className="text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground font-bricolage leading-tight">
                     Working on something?
                     <span className="block text-muted-foreground mt-1.5">Let's build it.</span>
                   </h2>
                   
-                  <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 mt-6 w-full">
+                  <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-6 sm:mt-8 w-full">
                     <motion.button
                       onClick={() => setShowCal(true)}
                       initial="initial"
@@ -44,7 +43,7 @@ const Cta = () => {
                         hover: { scale: 1.02 },
                         tap: { scale: 0.98 }
                       }}
-                      className="group relative flex items-center px-3.5 py-1.5 sm:px-5 sm:py-2 bg-card border border-border rounded-xl hover:bg-accent transition-all duration-300 shadow-sm overflow-hidden cursor-pointer"
+                      className="group relative flex items-center px-4 py-2 sm:px-5 sm:py-2.5 bg-card hover:bg-accent border border-border text-foreground rounded-xl transition-all duration-300 shadow-sm overflow-hidden cursor-pointer"
                     >
                       <div className="flex items-center shrink-0">
                         <img
@@ -70,12 +69,17 @@ const Cta = () => {
                         </div>
                       </motion.div>
 
-                      <span className="text-foreground font-hanken font-medium text-xs sm:text-sm whitespace-nowrap transition-colors duration-300 ml-2">
+                      <span className="font-hanken font-medium text-xs sm:text-sm whitespace-nowrap transition-colors duration-300 ml-2">
                         Book a Free Call
                       </span>
                     </motion.button>
 
-                    <SectionButton to="/contact" text="Contact Us" icon={null} className="px-3.5 py-1.5 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-hanken font-medium" />
+                    <SectionButton
+                      to="/contact"
+                      text="Contact Us"
+                      icon={null}
+                      className="px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-hanken font-medium rounded-xl"
+                    />
                   </div>
                 </div>
               </div>

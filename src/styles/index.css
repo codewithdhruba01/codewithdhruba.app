@@ -447,6 +447,66 @@ html.dark::-webkit-scrollbar-thumb:hover {
   }
 }
 
+/* Double Border Card for Subscribe & CTA Section (Matching Code Card) */
+.subscribe-double-border-outer,
+.cta-double-border-outer {
+  position: relative;
+  width: 100%;
+  padding: 7px;
+  background: #F4F4F5 !important;
+  border: 1px solid #E2E2E6 !important;
+  border-radius: 28px;
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.subscribe-double-border-inner {
+  position: relative;
+  background: #FFFFFF !important;
+  border: 1px solid #E4E4E7 !important;
+  border-radius: 21px;
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cta-double-border-inner {
+  position: relative;
+  background: hsl(var(--background)) !important;
+  border: 1px solid #E4E4E7 !important;
+  border-radius: 21px;
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.dark .subscribe-double-border-outer,
+.dark .cta-double-border-outer {
+  background: #171717 !important;
+  border-color: #2C2D33 !important;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+}
+
+.dark .subscribe-double-border-inner {
+  background: #0E0E0E !important;
+  border-color: #222225 !important;
+}
+
+.dark .cta-double-border-inner {
+  background: hsl(var(--background)) !important;
+  border-color: #222225 !important;
+}
+
+@media (max-width: 768px) {
+  .subscribe-double-border-outer,
+  .cta-double-border-outer {
+    padding: 5px;
+    border-radius: 22px;
+  }
+  .subscribe-double-border-inner,
+  .cta-double-border-inner {
+    border-radius: 17px;
+  }
+}
+
 /* Blog Post Smooth Animations */
 @keyframes fadeInUp {
   from {
