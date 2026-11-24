@@ -211,52 +211,59 @@ html.dark::-webkit-scrollbar-thumb:hover {
   background-color: rgba(255, 255, 255, 0.38);
 }
 
-/* Enhanced Code Blocks with Prism.js - Dark Card in Both Light & Dark Mode */
+/* Enhanced Code Blocks with Prism.js - Double Border Card (Light & Dark Theme) */
 .code-block-wrapper-modern {
   position: relative;
   margin: 2rem 0;
-  background: #141416 !important;
-  border-radius: 12px;
-  border: 1px solid #27272a !important;
+  padding: 7px;
+  background: #F4F4F5 !important;
+  border-radius: 18px;
+  border: 1px solid #E2E2E6 !important;
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.code-block-inner {
+  position: relative;
+  background: #FFFFFF !important;
+  border-radius: 11px;
+  border: 1px solid #E4E4E7 !important;
   overflow: hidden;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .code-copy-btn-modern {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
   z-index: 10;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  background: rgba(39, 39, 42, 0.9);
-  border: 1px solid rgba(63, 63, 70, 0.5);
-  border-radius: 6px;
-  color: #a1a1aa;
+  gap: 4.5px;
+  height: 24px;
+  padding: 0 8px;
+  background: #F4F4F5 !important;
+  border: 1px solid #E4E4E7 !important;
+  border-radius: 5px;
+  color: #71717A !important;
   cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Show copy button on card hover */
-.code-block-wrapper-modern:hover .code-copy-btn-modern {
   opacity: 1;
   pointer-events: auto;
 }
 
 .code-copy-btn-modern:hover {
-  color: #ffffff;
-  background: rgba(39, 39, 42, 0.9);
-  border-color: rgba(113, 113, 122, 0.5);
-  transform: scale(1.02);
+  color: #18181B !important;
+  background: #E4E4E7 !important;
+  border-color: #D4D4D8 !important;
 }
 
 .code-copy-btn-modern:active {
-  transform: scale(0.95);
+  transform: translateY(0.5px);
 }
 
 .code-copy-btn-modern:focus,
@@ -264,8 +271,11 @@ html.dark::-webkit-scrollbar-thumb:hover {
   outline: none;
 }
 
+/* Copied state in Light Mode - Clean Monochrome Dark Gray / Black */
 .code-copy-btn-modern.copied {
-  color: #22c55e;
+  color: #18181B !important;
+  background: #E4E4E7 !important;
+  border-color: #A1A1AA !important;
 }
 
 .code-copy-btn-modern svg {
@@ -274,95 +284,167 @@ html.dark::-webkit-scrollbar-thumb:hover {
 
 .code-block-wrapper-modern pre {
   margin: 0;
-  padding: 1.25rem;
+  padding: 24px 26px;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   overflow-x: auto;
   font-family: 'Geist Mono', 'JetBrains Mono', 'Fira Code', 'Courier New', Courier, monospace;
-  font-size: 0.875em;
-  line-height: 1.6;
-  color: #e4e4e7 !important;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #18181B !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.code-block-wrapper-modern pre::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 .code-block-wrapper-modern pre code {
-  color: #e4e4e7 !important;
+  color: #18181B !important;
   background: transparent !important;
+  font-family: 'Geist Mono', 'JetBrains Mono', 'Fira Code', 'Courier New', Courier, monospace !important;
 }
 
-/* Prism.js Custom Theme Matching Reference Image */
+/* Prism Tokens - Light Mode */
 .code-block-wrapper-modern .token.comment {
-  color: #5f5f61 !important;
-  /* Gray comments */
+  color: #71717A !important;
   font-style: normal !important;
 }
 
 .code-block-wrapper-modern .token.punctuation {
-  color: #e4e4e7 !important;
-  /* White-gray punctuation */
+  color: #71717A !important;
 }
 
 .code-block-wrapper-modern .token.property,
 .code-block-wrapper-modern .token.attr-name,
 .code-block-wrapper-modern .token.key {
-  color: #e59f71 !important;
-  /* Soft brown-orange for keys */
+  color: #B45309 !important;
 }
 
 .code-block-wrapper-modern .token.string,
 .code-block-wrapper-modern .token.attr-value,
 .code-block-wrapper-modern .token.value {
-  color: #63c0ab !important;
-  /* Soft cyan/teal for values */
+  color: #0D9488 !important;
 }
 
 .code-block-wrapper-modern .token.boolean,
 .code-block-wrapper-modern .token.number {
-  color: #fbbf24 !important;
+  color: #D97706 !important;
 }
 
 .code-block-wrapper-modern .token.operator {
-  color: #f87171 !important;
+  color: #18181B !important;
 }
 
 .code-block-wrapper-modern .token.keyword {
-  color: #c084fc !important;
+  color: #7C3AED !important;
+}
+
+/* =========================================================
+   DARK MODE - Exact Pixel-Inspected Theme from Reference
+   ========================================================= */
+.dark .code-block-wrapper-modern {
+  background: #171717 !important;
+  border-color: #2C2D33 !important;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+}
+
+.dark .code-block-inner {
+  background: #0E0E0E !important;
+  border-color: #222225 !important;
+}
+
+.dark .code-copy-btn-modern {
+  background: #1C1C1C !important;
+  border-color: #333333 !important;
+  color: #A1A1AA !important;
+}
+
+.dark .code-copy-btn-modern:hover {
+  color: #FFFFFF !important;
+  background: #252525 !important;
+  border-color: #444444 !important;
+}
+
+/* Copied state in Dark Mode - Clean Monochrome White & Charcoal */
+.dark .code-copy-btn-modern.copied {
+  color: #FFFFFF !important;
+  background: #2A2A2E !important;
+  border-color: #555555 !important;
+}
+
+.dark .code-block-wrapper-modern pre {
+  color: #EDEDED !important;
+}
+
+.dark .code-block-wrapper-modern pre code {
+  color: #EDEDED !important;
+}
+
+/* Prism Tokens - Dark Mode */
+.dark .code-block-wrapper-modern .token.comment {
+  color: #EDEDED !important;
+  font-style: normal !important;
+}
+
+.dark .code-block-wrapper-modern .token.punctuation {
+  color: #EDEDED !important;
+}
+
+.dark .code-block-wrapper-modern .token.property,
+.dark .code-block-wrapper-modern .token.attr-name,
+.dark .code-block-wrapper-modern .token.key {
+  color: #E59F71 !important;
+}
+
+.dark .code-block-wrapper-modern .token.string,
+.dark .code-block-wrapper-modern .token.attr-value,
+.dark .code-block-wrapper-modern .token.value {
+  color: #63C0AB !important;
+}
+
+.dark .code-block-wrapper-modern .token.boolean,
+.dark .code-block-wrapper-modern .token.number {
+  color: #FBBF24 !important;
+}
+
+.dark .code-block-wrapper-modern .token.operator {
+  color: #EDEDED !important;
+}
+
+.dark .code-block-wrapper-modern .token.keyword {
+  color: #C084FC !important;
 }
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .code-block-wrapper-modern {
     margin: 1.5rem 0;
-    border-radius: 8px;
+    padding: 5px;
+    border-radius: 15px;
+  }
+
+  .code-block-inner {
+    border-radius: 10px;
   }
 
   .code-copy-btn-modern {
-    top: 10px;
-    right: 10px;
+    top: 8px;
+    right: 8px;
+    height: 22px;
+    padding: 0 6.5px;
+    font-size: 10px;
+    gap: 3.5px;
   }
 
   .code-block-wrapper-modern pre {
-    padding: 1rem;
-    font-size: 0.8125em;
+    padding: 18px 18px;
+    font-size: 13px;
   }
-}
-
-/* Scrollbar styling for code blocks - Matching Sleek Portfolio */
-.code-block-wrapper-modern pre::-webkit-scrollbar {
-  height: 8px;
-}
-
-.code-block-wrapper-modern pre::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.code-block-wrapper-modern pre::-webkit-scrollbar-thumb {
-  background: rgba(63, 63, 70, 0.4) !important;
-  border-radius: 9999px;
-}
-
-.code-block-wrapper-modern pre::-webkit-scrollbar-thumb:hover {
-  background: rgba(161, 161, 170, 0.5) !important;
 }
 
 /* Blog Post Smooth Animations */
