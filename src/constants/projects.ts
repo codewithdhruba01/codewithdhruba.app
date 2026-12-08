@@ -13,6 +13,17 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 16,
+    slug: 'butterfly',
+    title: 'Butterfly.ai',
+    description: 'An open-source AI knowledge workspace built with Hybrid RAG, Gemini Vision OCR, live web search, and verifiable inline citations.',
+    image: '/project/frontsidebutterfly.webp',
+    github: 'https://github.com/codewithdhruba01/Butterfly',
+    demo: 'https://butterfly-ai.pages.dev/',
+    tags: ['React', 'Python', 'FastAPI', 'ChromaDB', 'AI/ML', 'Full Stack'],
+    date: 'Dec 2026',
+  },
+  {
     id: 15,
     slug: 'clearbg',
     title: 'ClearBG',

@@ -1,0 +1,97 @@
+import RagWorkflowDiagram from '../../components/ui/RagWorkflowDiagram';
+
+**Butterfly.ai** is an open-source AI knowledge workspace built around Retrieval-Augmented Generation (RAG). Instead of relying solely on an LLM's pretrained knowledge, Butterfly retrieves relevant context from your documents, images, websites, and connected Google Drive files before generating answers backed by verifiable inline citations.
+
+Traditional AI assistants can sound confident while producing incomplete or unsupported answers—especially across large technical docs, research papers, or private notes. Butterfly solves this with a retrieval-first architecture inside isolated per-user workspaces.
+
+## Key Features
+
+<div className="mb-8 p-1.5 md:p-2.5 rounded-2xl bg-card border border-border backdrop-blur-md shadow-xl">
+  <div className="rounded-xl overflow-hidden border border-border bg-muted/40">
+    <img
+      src="/project/feturebutterfly.webp"
+      alt="Butterfly.ai Key Features & RAG Pipeline"
+      className="w-full h-auto object-cover"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+</div>
+
+- **Multi-Source Knowledge Base:** Upload PDF, DOCX, TXT, and image files (`PNG`, `JPG`, `JPEG`, `WEBP`), scrape public URLs, or sync selected Google Drive files with real-time background job tracking and source management.
+- **Vision OCR & Scanned PDF Support:** Automatically extracts printed/handwritten text, Markdown tables, and flowchart descriptions from images and low-text/scanned PDF pages.
+- **Hybrid Search & Live Web Grounding:** Combines semantic and keyword retrieval with an optional live web search toggle, presenting verifiable inline citations and `WEB` source pills.
+- **Strict Factual & Synthesis Modes:** Switch between strictly evidence-backed answers (Rule A) and study/synthesis workflows like summaries, flashcards, practice questions, and interview prep (Rule B).
+- **Real-Time Streaming & Multi-Thread Chat:** Progressively streams answers into persistent, multi-threaded conversations with automatic model-provider fallback.
+- **Private Workspaces & Built-In Docs:** Protected by Email/Password + Google OAuth sign-in, strict per-user data isolation, CSRF validation, interactive OpenAPI docs, and an in-app documentation hub.
+
+## Benefits
+
+- **Eliminates Hallucinations:** Every claim is anchored to retrieved evidence and clickable source citations, with Strict Mode refusing to guess when context is missing.
+- **All Knowledge in One Place:** Query PDFs, handwritten notes, diagrams, Google Drive folders, web articles, and live search results from a single conversation.
+- **Unlocks Visual & Scanned Documents:** Image-heavy slides, scanned study material, and architecture diagrams become fully searchable without manual transcription.
+- **Privacy-First & Self-Hostable:** Open-source under Apache 2.0 with isolated per-user storage and Docker support for complete control over private data.
+- **Reliable & Cost-Effective:** Zero-key web search and automatic LLM fallback keep responses fast and uninterrupted during provider rate limits.
+
+## RAG Pipeline Workflow
+
+Under the hood, Butterfly turns raw files and queries into cited answers across four streamlined stages:
+
+<div className="mb-8 mt-6 p-1.5 md:p-2.5 rounded-2xl bg-card border border-border backdrop-blur-md shadow-xl">
+  <div className="rounded-xl overflow-hidden border border-border bg-muted/40 p-2 sm:p-4">
+    <RagWorkflowDiagram />
+  </div>
+</div>
+
+### 1. Ingestion
+
+- **User Documents:** Ingests local files, web URLs, and OAuth-synced Google Drive assets into background processing queues.
+- **Content Extraction:** Parses digital text with PyMuPDF (`fitz`), `docx2txt`, and BeautifulSoup4, while rasterizing scanned pages (`< 30` chars) at 150 DPI for Gemini Vision OCR.
+- **Recursive Chunking:** Splits extracted text into overlapping `500`-token passages (`50`-token overlap) to preserve context across splits.
+
+### 2. Indexing
+
+- **Embeddings:** Encodes each chunk into a `384`-dimensional vector using `sentence-transformers/all-MiniLM-L6-v2`.
+- **ChromaDB:** Persists semantic vectors tagged with `user_id` and source metadata for strict multi-tenant filtering.
+- **BM25 Index:** Builds a parallel `rank-bm25` lexical index to score exact identifiers, acronyms, and technical terms.
+
+### 3. Retrieval
+
+- **User Question:** Enters hybrid retrieval alongside optional live web results from DuckDuckGo (`ddgs`) or Tavily.
+- **Dense & Keyword Search:** Runs ChromaDB semantic similarity and BM25 exact-term lookup in parallel.
+- **Reciprocal Rank Fusion (RRF):** Merges both ranked result lists (`k = 60`) so top semantic and lexical matches surface together.
+- **Cross-Encoder Reranking:** Re-scores fused passages via `cross-encoder/ms-marco-MiniLM-L-6-v2` to pick the strongest evidence.
+
+### 4. Generation and Delivery
+
+- **Context Assembly:** Packs top reranked chunks and parent context into a mode-specific prompt.
+- **LLM Generation & Citations:** Generates grounded answers via Google Gemini (with AgentRouter / DeepSeek fallback) and links inline source references.
+- **Token Streaming & Chat UI:** Streams tokens over Server-Sent Events (SSE) directly into the React Markdown chat interface.
+
+## Tech Stack
+
+### Frontend
+
+- **Core:** React 18, Vite, React Router v7
+- **Styling & Animation:** Tailwind CSS v4, Motion, GSAP, Lenis
+- **UI & Rendering:** Radix UI, Lucide & Hugeicons, React Markdown
+
+### Backend & AI
+
+- **API & Runtime:** Python 3.13, FastAPI, Uvicorn, Pydantic
+- **RAG & NLP:** LangChain, Sentence Transformers, ChromaDB, `rank-bm25`, Cross-Encoder
+- **Parsing & Search:** PyMuPDF (`fitz`), `docx2txt`, BeautifulSoup4, DuckDuckGo (`ddgs`), Tavily
+- **LLM & Vision:** Google Gemini (`gemini-3.5-flash-lite`, `gemini-3.8-flash`), AgentRouter (DeepSeek)
+- **Database:** SQLAlchemy 2.0 (PostgreSQL in production, SQLite locally)
+
+### Deployment & Evaluation
+
+- **Hosting:** Cloudflare Pages & Functions (`/api/*` proxy), Docker (Hugging Face Spaces / AWS EC2)
+- **Quality & Testing:** RAGAS (`ragas_eval.py`), Pytest, Vitest
+
+## Reflections & Learnings
+
+- **Why Hybrid Retrieval Mattered:** Plain vector search often missed exact error codes, IDs, and acronyms. Combining ChromaDB with BM25, RRF fusion, and Cross-Encoder reranking noticeably boosted retrieval precision.
+- **Designing for Messy Real-World PDFs:** Digital text extraction breaks on scanned notes and diagrams—building an automatic low-text detection fallback with PyMuPDF rasterization and Vision OCR made ingestion dependable.
+- **Security at the Retrieval Layer:** Enforcing `user_id` metadata filters directly inside ChromaDB queries, alongside CSRF checks and encrypted OAuth flows, reinforced that access control in AI apps must live inside the data pipeline itself.
+- **Resilience Under Streaming:** Pairing SSE token streaming with multi-provider fallback kept response latency low and protected the experience from upstream API throttling.

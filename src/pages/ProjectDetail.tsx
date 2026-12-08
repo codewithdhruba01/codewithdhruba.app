@@ -6,6 +6,7 @@ import { useMemo } from 'react';
 const mdxModules = import.meta.glob('../content/projects/*.mdx', { eager: true });
 
 const firstHeadingBySlug: Record<string, string> = {
+  'butterfly': 'Key Features',
   'college-fee-payment': 'Reflections',
   'clearbg': 'Key Features',
   'colorkit-webapp': 'Key Features',
