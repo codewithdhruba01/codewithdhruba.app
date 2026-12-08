@@ -123,13 +123,12 @@ const GitHubPullRequests = () => {
     <section id="pull-requests" className="pt-2 pb-8 bg-background">
       <div className="max-w-[690px] mx-auto w-full px-6">
         <ScrollReveal>
-          {/* Header Row: Heading on Left, Double-Border 3-Button Toggle on Right */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <span className="text-sm sm:text-base font-semibold font-hanken text-muted-foreground">
               {currentConfig.heading}
             </span>
 
-            {/* Double Border Toggle Group */}
+            {/* PR Toggle Group */}
             <div className="pr-toggle-double-outer select-none">
               <div className="pr-toggle-double-inner" role="tablist" aria-label="Pull Request States">
                 {TAB_CONFIG.map((tab) => {
@@ -160,7 +159,7 @@ const GitHubPullRequests = () => {
             </div>
           </div>
 
-          {/* Pull Requests List */}
+          {/* PR List */}
           {isLoading ? (
             <div className="space-y-4">
               {Array.from({ length: 5 }).map((_, idx) => (

@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 import { Download } from 'lucide-react';
 import ScrollReveal from '../components/ui/ScrollReveal';
+import { SectionButton } from '../components/ui/SectionButton';
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`;
 
@@ -137,13 +138,12 @@ const Resume = () => {
         {/* Download Button */}
         <ScrollReveal delay={0.15}>
           <div className="text-center mt-8 sm:mt-12">
-            <button
+            <SectionButton
               onClick={handleDownload}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-card border border-border rounded-xl text-foreground/90 hover:border-neutral-500/40 hover:bg-accent transition-all duration-300 group shadow-lg text-xs font-semibold font-outfit"
-            >
-              <span>Download Resume</span>
-              <Download className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground transition-colors" />
-            </button>
+              text="Download Resume"
+              icon={<Download className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />}
+              className="text-base sm:text-sm py-2 sm:py-1.5"
+            />
           </div>
         </ScrollReveal>
 
