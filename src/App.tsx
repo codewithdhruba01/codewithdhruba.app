@@ -16,6 +16,7 @@ import Contact from './pages/Contact';
 import Gears from './pages/Gears';
 import Extensions from './pages/Extensions';
 import GitHubContributions from './components/GitHubContributions';
+import GitHubPullRequests from './components/GitHubPullRequests';
 import Certificates from './pages/Certificates';
 import Photos from './pages/Photos';
 import Resume from './pages/Resume';
@@ -45,6 +46,7 @@ const AnimatedRoutes = () => {
               <Experience />
               <Projects />
               <GitHubContributions />
+              <GitHubPullRequests />
               <Blog />
               <Tools />
               <Bookshelf />
