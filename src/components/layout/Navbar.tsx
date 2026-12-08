@@ -1,15 +1,38 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { Sun, Moon, Search } from 'lucide-react';
 import useUIStore from '../../store/useUIStore';
 import useAppStore from '../../store/useAppStore';
+import useThemeStore from '../../store/useThemeStore';
 import ThemeSwitch from '../common/ThemeSwitch';
 
 const Navbar = () => {
   const location = useLocation();
   const { isMobileMenuOpen, toggleMobileMenu, setMobileMenuOpen, setCommandPaletteOpen } = useUIStore();
   const { setActiveLink } = useAppStore();
+  const { theme, toggleTheme } = useThemeStore();
+  const isDark = theme === 'dark';
+
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   const isBlogContentPage = (location.pathname.startsWith('/blog/') && location.pathname !== '/blog') || location.pathname.startsWith('/thoughts/');
+
+  // Track scroll progress for mobile bottom bar ring
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalHeight > 0) {
+        const progress = (window.scrollY / totalHeight) * 100;
+        setScrollProgress(Math.min(100, Math.max(0, progress)));
+      } else {
+        setScrollProgress(0);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [location.pathname]);
 
   // Play click audio sound from public/Audio/
   const playClickSound = () => {
@@ -157,36 +180,93 @@ const Navbar = () => {
         </div>
       </nav>
 
-      {/* Mobile Bottom Floating Search Bar (Clean search-only pill) */}
+      {/* Mobile Bottom Floating Search Bar */}
       {!isBlogContentPage && (
-        <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[175px] bg-card/95 border border-border backdrop-blur-md rounded-xl shadow-2xl px-3 py-1.5 text-xs font-outfit select-none pointer-events-auto">
-          <button
-            onClick={() => {
-              setCommandPaletteOpen(true);
-              playClickSound();
-            }}
-            className="flex items-center justify-between w-full text-muted-foreground hover:text-foreground transition-colors duration-200"
-          >
-            <div className="flex items-center gap-1.5">
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+        <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-max max-w-[calc(100vw-24px)] select-none pointer-events-auto">
+          {/* Main Floating Capsule */}
+          <div className="flex items-center gap-2.5 p-1.5 pr-3.5 rounded-full bg-white/95 dark:bg-[#121213]/95 border border-neutral-200 dark:border-[#27272A] backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.7)]">
+            {/* Inner Search Pill */}
+            <button
+              onClick={() => {
+                setCommandPaletteOpen(true);
+                playClickSound();
+              }}
+              className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200/80 dark:bg-[#222225] dark:hover:bg-[#2A2A2E] transition-colors duration-200 cursor-pointer"
+            >
+              <Search
+                className="w-3.5 h-3.5 text-neutral-500 dark:text-[#9A9AA0] shrink-0"
+                strokeWidth={2.2}
+              />
+              <span className="text-[13px] font-hanken font-normal text-neutral-600 dark:text-[#9A9AA0] whitespace-nowrap">
+                Ask me anything
+              </span>
+              <span className="hidden min-[350px]:flex items-center gap-1 ml-0.5 shrink-0">
+                <kbd className="px-1.5 py-0.5 text-[10.5px] font-mono leading-none rounded-[5px] bg-white dark:bg-[#333337] text-neutral-600 dark:text-[#A1A1AA] border border-neutral-200/80 dark:border-white/5">
+                  Ctrl
+                </kbd>
+                <kbd className="px-1.5 py-0.5 text-[10.5px] font-mono leading-none rounded-[5px] bg-white dark:bg-[#333337] text-neutral-600 dark:text-[#A1A1AA] border border-neutral-200/80 dark:border-white/5">
+                  K
+                </kbd>
+              </span>
+            </button>
+
+            {/* Vertical Divider */}
+            <div className="w-[1px] h-4 bg-neutral-200 dark:bg-[#2A2A2E] shrink-0" />
+
+            {/* Right Action Icons */}
+            <div className="flex items-center gap-2.5">
+              {/* Theme Toggle */}
+              <button
+                onClick={(e) => {
+                  toggleTheme(e);
+                  playClickSound();
+                }}
+                className="p-1 text-neutral-600 hover:text-neutral-900 dark:text-[#B4B4BC] dark:hover:text-white transition-colors duration-200 flex items-center justify-center cursor-pointer"
+                aria-label={isDark ? 'Switch to Light mode' : 'Switch to Dark mode'}
               >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
-              <span className="text-muted-foreground font-hanken text-sm">Search</span>
+                {isDark ? (
+                  <Sun className="w-[17px] h-[17px]" strokeWidth={1.9} />
+                ) : (
+                  <Moon className="w-[17px] h-[17px]" strokeWidth={1.9} />
+                )}
+              </button>
+
+              {/* Circular Scroll Progress Ring */}
+              <button
+                onClick={() => {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  playClickSound();
+                }}
+                className="p-0.5 flex items-center justify-center cursor-pointer shrink-0 transition-transform active:scale-95"
+                aria-label="Scroll to Top"
+                title="Scroll to Top"
+              >
+                <svg className="w-[21px] h-[21px] -rotate-90" viewBox="0 0 24 24">
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9.5"
+                    className="stroke-neutral-200 dark:stroke-[#2D2D31]"
+                    strokeWidth="2.8"
+                    fill="transparent"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9.5"
+                    className="stroke-neutral-900 dark:stroke-[#E4E4E7] transition-all duration-200 ease-out"
+                    strokeWidth="2.8"
+                    fill="transparent"
+                    strokeDasharray={2 * Math.PI * 9.5}
+                    strokeDashoffset={
+                      2 * Math.PI * 9.5 - (Math.max(12, scrollProgress) / 100) * (2 * Math.PI * 9.5)
+                    }
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </button>
             </div>
-            <span className="bg-muted text-muted-foreground text-[10px] px-1.5 py-0.5 rounded-md font-sans border border-border/40">
-              Ctrl+K
-            </span>
-          </button>
+          </div>
         </div>
       )}
     </>
