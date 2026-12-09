@@ -11,6 +11,7 @@ import TerminalIcon from './svgs/TerminalIcon';
 import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
 
 import ScrollReveal from './ui/ScrollReveal';
+import DitherBanner from './ui/DitherBanner';
 
 const Hero = () => {
   const [githubFollowers, setGithubFollowers] = useState<number | null>(null);
@@ -69,44 +70,10 @@ const Hero = () => {
       className="relative bg-background pt-24 md:pt-28 pb-6 md:pb-8"
     >
       <ScrollReveal className="max-w-[690px] mx-auto w-full px-6 flex flex-col">
-        <div className="relative w-full rounded-xl overflow-hidden aspect-[13/5] sm:aspect-[3/1] bg-muted">
-          <motion.img
-            src="/assets/bg1.jpg"
-            alt="Night mountain landscape banner"
-            initial={false}
-            animate={{
-              opacity: avatarTheme === 'logo' ? 1 : 0,
-              filter: avatarTheme === 'logo' ? 'blur(0px)' : 'blur(12px)',
-              scale: avatarTheme === 'logo' ? 1 : 1.04,
-            }}
-            transition={{ duration: 0.75, ease: 'easeInOut' }}
-            className={`absolute inset-0 w-full h-full object-cover object-center brightness-[0.8] ${
-              avatarTheme === 'logo' ? 'pointer-events-auto z-10' : 'pointer-events-none z-0'
-            }`}
-            fetchPriority="high"
-            loading="eager"
-            decoding="async"
-          />
-
-          <motion.img
-            src="/assets/bg.png"
-            alt="Day mountain landscape banner"
-            initial={false}
-            animate={{
-              opacity: avatarTheme !== 'logo' ? 1 : 0,
-              filter: avatarTheme !== 'logo' ? 'blur(0px)' : 'blur(12px)',
-              scale: avatarTheme !== 'logo' ? 1 : 1.04,
-            }}
-            transition={{ duration: 0.75, ease: 'easeInOut' }}
-            className={`absolute inset-0 w-full h-full object-cover object-center brightness-[0.75] ${
-              avatarTheme !== 'logo' ? 'pointer-events-auto z-10' : 'pointer-events-none z-0'
-            }`}
-            fetchPriority="high"
-            loading="eager"
-            decoding="async"
-          />
-          <div className="absolute inset-0 flex items-center justify-center p-4 z-10">
-            <p className="font-serif italic text-white/95 text-center text-sm sm:text-base md:text-lg max-w-md md:max-w-xl leading-relaxed select-none drop-shadow-md">
+        <div className="relative w-full rounded-xl overflow-hidden aspect-[13/5] sm:aspect-[3/1]">
+          <DitherBanner />
+          <div className="absolute inset-0 flex items-center justify-center p-4 z-10 pointer-events-none">
+            <p className="font-serif italic text-white/95 text-center text-sm sm:text-base md:text-lg max-w-md md:max-w-xl leading-relaxed select-none">
               "Hanging with problem"
             </p>
           </div>
