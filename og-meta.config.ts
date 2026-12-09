@@ -16,7 +16,7 @@ const staticPages: Record<string, PageMeta> = {
     title: 'Dhrubaraj Pati - Full Stack Web Developer',
     description:
       "I'm a Full Stack web developer and open source contributor. I love building products to solve real-world problems. Explore my work.",
-    image: '/meta/home.jpeg',
+    image: '/meta/og-image.png',
   },
   '/about': {
     title: 'About - My Story & Life',
