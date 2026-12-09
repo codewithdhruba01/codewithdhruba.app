@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { books } from './Bookshelf';
 import useThemeStore from '../store/useThemeStore';
+import useUIStore from '../store/useUIStore';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -234,6 +235,16 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose: propOn
       category: 'actions',
       action: () => {
         useThemeStore.getState().toggleTheme();
+        onClose();
+      }
+    },
+    {
+      id: 'toggle-snowfall',
+      title: 'Toggle Snowfall',
+      description: 'Turn falling snow effect on or off',
+      category: 'actions',
+      action: () => {
+        useUIStore.getState().toggleSnowfall();
         onClose();
       }
     },
