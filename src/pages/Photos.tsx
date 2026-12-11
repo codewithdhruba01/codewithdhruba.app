@@ -2,31 +2,9 @@ import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { Heart, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { photos, categories } from '../data/photos';
+import { photos } from '../data/photos';
 import { commentService } from '../lib/supabase';
 import ScrollReveal from '../components/ui/ScrollReveal';
-import CategorySelector from '../components/ui/CategorySelector';
-
-const calculatePhotoCategoryCounts = () => {
-  const counts: Record<string, number> = {};
-
-  photos.forEach((photo) => {
-    const cat = photo.category;
-    counts[cat] = (counts[cat] || 0) + 1;
-  });
-
-  return [
-    { name: 'All', count: photos.length },
-    ...categories
-      .filter((c) => c !== 'All')
-      .map((name) => ({
-        name,
-        count: counts[name] || 0,
-      })),
-  ];
-};
-
-const photoTags = calculatePhotoCategoryCounts();
 
 interface Dimensions {
   width: number;
@@ -34,7 +12,6 @@ interface Dimensions {
 }
 
 const Photos = () => {
-  const [selectedCategory, setSelectedCategory] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
   const [photoDimensions, setPhotoDimensions] = useState<Record<number, Dimensions>>({});
@@ -56,31 +33,26 @@ const Photos = () => {
     audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
   };
 
-  const filteredPhotos =
-    selectedCategory === 'All'
-      ? photos
-      : photos.filter((photo) => photo.category === selectedCategory);
-
   const activePhoto =
-    lightboxIndex !== null && filteredPhotos[lightboxIndex]
-      ? filteredPhotos[lightboxIndex]
+    lightboxIndex !== null && photos[lightboxIndex]
+      ? photos[lightboxIndex]
       : null;
 
   const handlePrevPopup = useCallback(() => {
-    if (filteredPhotos.length === 0) return;
+    if (photos.length === 0) return;
     playClickSound();
     setLightboxIndex((prev) =>
-      prev === null ? null : (prev - 1 + filteredPhotos.length) % filteredPhotos.length
+      prev === null ? null : (prev - 1 + photos.length) % photos.length
     );
-  }, [filteredPhotos.length]);
+  }, []);
 
   const handleNextPopup = useCallback(() => {
-    if (filteredPhotos.length === 0) return;
+    if (photos.length === 0) return;
     playClickSound();
     setLightboxIndex((prev) =>
-      prev === null ? null : (prev + 1) % filteredPhotos.length
+      prev === null ? null : (prev + 1) % photos.length
     );
-  }, [filteredPhotos.length]);
+  }, []);
 
   const handleClosePopup = useCallback(() => {
     playClickSound();
@@ -248,19 +220,10 @@ const Photos = () => {
           </div>
         </ScrollReveal>
 
-        <CategorySelector
-          tags={photoTags}
-          selectedCategory={selectedCategory}
-          onSelectCategory={(category) => {
-            setSelectedCategory(category);
-            setLightboxIndex(null);
-          }}
-        />
-
         {/* Masonry Photo Grid sized naturally to each photo's dimensions */}
         <ScrollReveal delay={0.1}>
           <div className="columns-2 sm:columns-3 md:columns-4 gap-3 space-y-3">
-            {filteredPhotos.map((photo, index) => {
+            {photos.map((photo, index) => {
               const isLoved = userLovedPhotos.has(photo.id);
 
               return (
@@ -345,7 +308,7 @@ const Photos = () => {
               onClick={(e) => e.stopPropagation()}
               className="fixed top-4 left-4 sm:top-6 sm:left-6 z-[110] px-3 py-1.5 rounded-full bg-[#1C1C1E]/90 border border-white/10 text-white/90 text-xs font-hanken font-medium tabular-nums backdrop-blur-md select-none"
             >
-              {lightboxIndex + 1} / {filteredPhotos.length}
+              {lightboxIndex + 1} / {photos.length}
             </div>
 
             {/* Top-Right Close Button */}
@@ -361,7 +324,7 @@ const Photos = () => {
             </button>
 
             {/* Previous Arrow */}
-            {filteredPhotos.length > 1 && (
+            {photos.length > 1 && (
               <button
                 onClick={(e) => {
                   e.stopPropagation();
@@ -375,7 +338,7 @@ const Photos = () => {
             )}
 
             {/* Next Arrow */}
-            {filteredPhotos.length > 1 && (
+            {photos.length > 1 && (
               <button
                 onClick={(e) => {
                   e.stopPropagation();
