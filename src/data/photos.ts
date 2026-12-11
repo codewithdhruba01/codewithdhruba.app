@@ -15,6 +15,7 @@ export const categories = [
   'Nature',
   'Wildlife',
   'Creative',
+  'Travel',
 ];
 
 export const photos: Photo[] = [
@@ -252,5 +253,112 @@ export const photos: Photo[] = [
     image: '/photo/photo25.jpg',
     category: 'Nature',
   },
-
+  {
+    id: 27,
+    title: 'Rail Journey Window',
+    description:
+      'Relaxing on a side upper berth during an Indian Railways journey, watching green fields and railway tracks rush past the coach window.',
+    location: 'India',
+    image: '/photo/image1.jpg',
+    category: 'Travel',
+  },
+  {
+    id: 28,
+    title: 'South Indian Banana Leaf Meal',
+    description:
+      'A hearty traditional South Indian lunch served on a fresh banana leaf with steamed rice, sambar, rasam, spicy stir-fry, crisp papad, and curd.',
+    location: 'Tamil Nadu, India',
+    image: '/photo/image2.jpg',
+    category: 'Travel',
+  },
+  {
+    id: 29,
+    title: 'Twilight Walkway',
+    description:
+      'A quiet stone pathway lined with vintage street lamps and lush trees glowing softly beneath an overcast evening sky.',
+    location: 'Tamil Nadu, India',
+    image: '/photo/image4.jpg',
+    category: 'Nature',
+  },
+  {
+    id: 30,
+    title: 'Hilltop Shrine & Cityscape',
+    description:
+      'An ancient hilltop shrine carved beside weathered rock formations overlooking a sprawling South Indian city under dramatic twilight clouds.',
+    location: 'Tiruchirappalli, India',
+    image: '/photo/image8.jpg',
+    category: 'Travel',
+  },
+  {
+    id: 31,
+    title: 'Overcast Skyline View',
+    description:
+      'A sweeping elevated view of city rooftops, green canopy, and distant hills resting beneath layered monsoon clouds at dusk.',
+    location: 'Tiruchirappalli, India',
+    image: '/photo/image9.jpg',
+    category: 'Nature',
+  },
+  {
+    id: 32,
+    title: 'Staircase Monochrome',
+    description:
+      'A grainy black-and-white mirror portrait framed by geometric staircase railings and sunlit grillwork.',
+    location: 'India',
+    image: '/photo/image10.webp',
+    category: 'Creative',
+  },
+  {
+    id: 33,
+    title: 'City Lights After Dusk',
+    description:
+      'Rooftops and distant buildings illuminating the evening skyline under a deep night sky.',
+    location: 'Tiruchirappalli, India',
+    image: '/photo/image11.jpg',
+    category: 'Travel',
+  },
+  {
+    id: 34,
+    title: 'Dravidian Hill Temple',
+    description:
+      'A colorful sculpted Dravidian temple tower rising above rugged rock steps, framed by lush foliage against a crisp blue sky.',
+    location: 'Tiruchirappalli, India',
+    image: '/photo/image12.jpg',
+    category: 'Travel',
+  },
+  {
+    id: 35,
+    title: 'Carved Stone Temple Corridor',
+    description:
+      'Standing barefoot inside a heritage stone temple corridor flanked by intricately sculpted granite pillars.',
+    location: 'Tamil Nadu, India',
+    image: '/photo/image14.jpg',
+    category: 'Creative',
+  },
+  {
+    id: 36,
+    title: 'Late-Night Coding Session',
+    description:
+      'Focused at the desk building software with dual screens, laptop, and warm lamp light.',
+    location: 'India',
+    image: '/photo/image16.jpg',
+    category: 'Creative',
+  },
+  {
+    id: 37,
+    title: 'Vidyasagar Setu at Sunset',
+    description:
+      'Geometric cable-stayed towers of the Second Hooghly Bridge rising against a warm golden twilight sky.',
+    location: 'Kolkata, India',
+    image: '/photo/image17.jpg',
+    category: 'Travel',
+  },
+  {
+    id: 38,
+    title: 'Sunlit Green Avenue',
+    description:
+      'Dappled sunlight filtering through overarching green trees onto a peaceful tree-lined road under a bright blue sky.',
+    location: 'India',
+    image: '/photo/image18.jpg',
+    category: 'Nature',
+  },
 ];
