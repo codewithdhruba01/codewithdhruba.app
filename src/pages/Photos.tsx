@@ -208,14 +208,14 @@ const Photos = () => {
   return (
     <div className="min-h-screen bg-background text-foreground pt-20 md:pt-28 pb-16">
       <div className="max-w-5xl mx-auto w-full px-6">
-        {/* Header aligned cleanly with other pages */}
+        {/* Header: left-aligned on mobile, centered on desktop */}
         <ScrollReveal>
-          <div className="text-left mb-10">
+          <div className="text-left md:text-center mb-10">
             <h2 className="text-3xl md:text-4xl font-bold font-hanken mb-3 text-foreground">
               Gallery
             </h2>
-            <p className="text-muted-foreground mt-2 font-hanken text-sm md:text-base max-w-2xl">
-              A visual journey through India's diverse wildlife, capturing the beauty and mystery of nature's creatures.
+            <p className="text-muted-foreground mt-2 font-hanken text-sm md:text-base max-w-2xl md:mx-auto">
+              A visual journey through India's diverse wildlife, <br /> capturing the beauty and mystery of nature's creatures.
             </p>
           </div>
         </ScrollReveal>
