@@ -8,6 +8,7 @@ import {
   BlueskyLine,
   CodepenIcon,
 } from '../icons/SocialIcons';
+import { mouseClick } from '../../lib/sounds';
 
 const navigateLinks = [
   { name: 'Home', href: '/' },
@@ -64,11 +65,9 @@ const socialLinks = [
 ];
 
 const Footer = () => {
-  // Play click audio sound from public/Audio/
+  // Play synthesized mouse click sound
   const playClickSound = () => {
-    const audio = new Audio('/Audio/link_sound.mp3');
-    audio.volume = 0.1; // Lower volume for a very soft and pleasant click
-    audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
+    mouseClick();
   };
 
   return (

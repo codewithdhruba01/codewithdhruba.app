@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import ScrollReveal from './ui/ScrollReveal';
 import { useInView } from 'framer-motion';
+import { loadingTick } from '../lib/sounds';
 
 interface DayData {
   date: string;
@@ -17,11 +18,8 @@ const GitHubContributions = () => {
   const isGridInView = useInView(gridRef, { once: true, margin: '-50px' });
 
 
-  // Play click audio sound from public/Audio/
   const playClickSound = () => {
-    const audio = new Audio('/Audio/mouse-click.mp3');
-    audio.volume = 0.2; // Lower volume for a very soft and pleasant click
-    audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
+    loadingTick();
   };
 
 

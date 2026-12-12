@@ -52,7 +52,7 @@ const CategorySelector: React.FC<CategorySelectorProps> = ({
 
   const playClickSound = () => {
     const audio = new Audio('/Audio/mouse-click.mp3');
-    audio.volume = 0.2;
+    audio.volume = 0.07;
     audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
   };
 

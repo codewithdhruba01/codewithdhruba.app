@@ -5,6 +5,7 @@ import useUIStore from '../../store/useUIStore';
 import useAppStore from '../../store/useAppStore';
 import useThemeStore from '../../store/useThemeStore';
 import ThemeSwitch from '../common/ThemeSwitch';
+import { mouseClick, searchTap } from '../../lib/sounds';
 
 const Navbar = () => {
   const location = useLocation();
@@ -34,11 +35,9 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [location.pathname]);
 
-  // Play click audio sound from public/Audio/
+  // Play synthesized mouse click sound
   const playClickSound = () => {
-    const audio = new Audio('/Audio/link_sound.mp3');
-    audio.volume = 0.1; // Lower volume for a very soft and pleasant click
-    audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
+    mouseClick();
   };
 
   // Keyboard shortcut for command palette
@@ -114,7 +113,7 @@ const Navbar = () => {
                 <button
                   onClick={() => {
                     setCommandPaletteOpen(true);
-                    playClickSound();
+                    searchTap();
                   }}
                   className="pl-3.5 pr-1.5 py-1 rounded-xl bg-card border border-border hover:bg-accent transition-all duration-200 flex items-center gap-3 text-sm font-hanken font-medium shadow-sm"
                   title="Search (Ctrl+K)"
@@ -189,7 +188,7 @@ const Navbar = () => {
             <button
               onClick={() => {
                 setCommandPaletteOpen(true);
-                playClickSound();
+                searchTap();
               }}
               className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200/80 dark:bg-[#222225] dark:hover:bg-[#2A2A2E] transition-colors duration-200 cursor-pointer"
             >
@@ -217,10 +216,7 @@ const Navbar = () => {
             <div className="flex items-center gap-2.5">
               {/* Theme Toggle */}
               <button
-                onClick={(e) => {
-                  toggleTheme(e);
-                  playClickSound();
-                }}
+                onClick={(e) => toggleTheme(e)}
                 className="p-1 text-neutral-600 hover:text-neutral-900 dark:text-[#B4B4BC] dark:hover:text-white transition-colors duration-200 flex items-center justify-center cursor-pointer"
                 aria-label={isDark ? 'Switch to Light mode' : 'Switch to Dark mode'}
               >

@@ -12,6 +12,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
 
 import ScrollReveal from './ui/ScrollReveal';
 import DitherBanner from './ui/DitherBanner';
+import { metricUp } from '../lib/sounds';
 
 const Hero = () => {
   const [githubFollowers, setGithubFollowers] = useState<number | null>(null);
@@ -21,15 +22,8 @@ const Hero = () => {
     return (saved as 'logo' | 'avatar') || 'logo';
   });
 
-  // Play click audio sound from public/Audio/
-  const playClickSound = () => {
-    const audio = new Audio('/Audio/public_audio_toggle-on.MP3');
-    audio.volume = 0.1; // Lower volume for a very soft and pleasant click
-    audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
-  };
-
   const handleThemeClick = () => {
-    playClickSound();
+    metricUp();
     setAvatarTheme((prev) => {
       const next = prev === 'logo' ? 'avatar' : 'logo';
       localStorage.setItem('avatar_theme', next);

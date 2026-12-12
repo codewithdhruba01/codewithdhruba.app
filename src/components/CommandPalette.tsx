@@ -84,7 +84,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose: propOn
   // Play click audio sound from public/Audio/
   const playClickSound = () => {
     const audio = new Audio('/Audio/mouse-click.mp3');
-    audio.volume = 0.2; // Lower volume for a very soft and pleasant click
+    audio.volume = 0.07; // Soft, subtle click volume
     audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
   };
 

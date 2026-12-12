@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { GitMerge, GitPullRequest, GitPullRequestClosed } from 'lucide-react';
 import ScrollReveal from './ui/ScrollReveal';
+import { loadingTick } from '../lib/sounds';
 
 type PRState = 'merged' | 'open' | 'closed';
 
@@ -58,7 +59,7 @@ const GitHubPullRequests = () => {
 
   const playClickSound = () => {
     const audio = new Audio('/Audio/mouse-click.mp3');
-    audio.volume = 0.2;
+    audio.volume = 0.07;
     audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
   };
 
@@ -142,7 +143,7 @@ const GitHubPullRequests = () => {
                         if (activeTab !== tab.id) {
                           setActiveTab(tab.id);
                           setShowAll(false);
-                          playClickSound();
+                          loadingTick();
                         }
                       }}
                       className={`px-3 py-1 rounded-[7px] text-xs sm:text-sm font-hanken font-medium transition-all duration-200 cursor-pointer ${

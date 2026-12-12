@@ -21,7 +21,7 @@ export default function Gears() {
   // Play click audio sound from public/Audio/
   const playClickSound = () => {
     const audio = new Audio('/Audio/link_sound.mp3');
-    audio.volume = 0.1; // Lower volume for a very soft and pleasant click
+    audio.volume = 0.05; // Soft, subtle click volume
     audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
   };
 

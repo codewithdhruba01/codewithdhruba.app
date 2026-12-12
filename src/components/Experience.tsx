@@ -3,6 +3,7 @@ import { SectionButton } from './ui/SectionButton';
 import { experiences } from '../constants/experience';
 import { ExperienceCard } from './ui/ExperienceCard';
 import ScrollReveal from './ui/ScrollReveal';
+import { pop } from '../lib/sounds';
 
 interface ExperienceListProps {
   experiences: typeof experiences;
@@ -12,6 +13,7 @@ function ExperienceList({ experiences }: ExperienceListProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null); // All collapsed by default
 
   const handleToggle = (index: number) => {
+    pop();
     setOpenIndex(openIndex === index ? null : index);
   };
 

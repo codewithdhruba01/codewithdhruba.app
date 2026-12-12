@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { loadingTick } from '../lib/sounds';
 
 type Theme = 'light' | 'dark';
 
@@ -36,13 +37,7 @@ const getInitialTheme = (): Theme => {
 };
 
 const playToggleAudio = () => {
-  try {
-    const audio = new Audio('/Audio/public_audio_toggle-on.MP3');
-    audio.volume = 0.15;
-    audio.play().catch(() => {});
-  } catch {
-    // Audio playback not supported or blocked
-  }
+  loadingTick();
 };
 
 const useThemeStore = create<ThemeState>((set, get) => ({
