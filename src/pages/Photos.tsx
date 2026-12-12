@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { photos } from '../data/photos';
 import { commentService } from '../lib/supabase';
 import ScrollReveal from '../components/ui/ScrollReveal';
+import { softThump } from '../lib/sounds';
 
 interface Dimensions {
   width: number;
@@ -55,7 +56,7 @@ const Photos = () => {
   }, []);
 
   const handleClosePopup = useCallback(() => {
-    playClickSound();
+    softThump();
     setLightboxIndex(null);
   }, []);
 
@@ -230,7 +231,7 @@ const Photos = () => {
                 <div
                   key={photo.id}
                   onClick={() => {
-                    playClickSound();
+                    softThump();
                     setLightboxIndex(index);
                   }}
                   className="break-inside-avoid group relative overflow-hidden rounded-lg bg-muted/20 cursor-pointer select-none"
