@@ -661,7 +661,7 @@ interface SoundDef {
   play: (x: AudioContext, o: AudioNode, t: number, r: number) => void;
 }
 
-const SOUNDS: Record<'mouse-click' | 'search-tap' | 'loading-tick' | 'metric-up' | 'pop', SoundDef> = {
+const SOUNDS: Record<'mouse-click' | 'search-tap' | 'loading-tick' | 'metric-up' | 'pop' | 'tiny-tick', SoundDef> = {
   'mouse-click': {
     gain: 1.6,
     play: (x, o, t, _r) => {
@@ -716,6 +716,13 @@ const SOUNDS: Record<'mouse-click' | 'search-tap' | 'loading-tick' | 'metric-up'
       // a mouth pop, round and quick
       drip(x, o, t, 380 * r, 1100 * r, 0.025, 0.45, 0.05);
       hit(x, o, t, { type: 'lowpass', f: 1500, q: 1, peak: 0.2, decay: 0.006 });
+    },
+  },
+  'tiny-tick': {
+    gain: 3.0,
+    play: (x, o, t, _r) => {
+      // a watch tick, soft and delicate
+      hit(x, o, t, { type: 'highpass', f: 6200, q: 0.7, peak: 0.25, decay: 0.0015 });
     },
   },
 };
@@ -789,4 +796,8 @@ export function metricUp(opts?: { pitch?: number; volume?: number; space?: numbe
 
 export function pop(opts?: { pitch?: number; volume?: number; space?: number }) {
   playSound('pop', opts);
+}
+
+export function tinyTick(opts?: { pitch?: number; volume?: number; space?: number }) {
+  playSound('tiny-tick', opts);
 }

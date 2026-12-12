@@ -8,7 +8,7 @@ import {
   BlueskyLine,
   CodepenIcon,
 } from '../icons/SocialIcons';
-import { mouseClick } from '../../lib/sounds';
+import { mouseClick, tinyTick } from '../../lib/sounds';
 
 const navigateLinks = [
   { name: 'Home', href: '/' },
@@ -149,6 +149,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={playClickSound}
+                  onMouseEnter={() => tinyTick()}
                   className="group w-10 h-10 border border-border bg-card hover:bg-accent rounded-lg flex items-center justify-center transition-all duration-300"
                 >
                   {link.icon}

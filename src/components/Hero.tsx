@@ -12,7 +12,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
 
 import ScrollReveal from './ui/ScrollReveal';
 import DitherBanner from './ui/DitherBanner';
-import { metricUp } from '../lib/sounds';
+import { metricUp, tinyTick } from '../lib/sounds';
 
 const Hero = () => {
   const [githubFollowers, setGithubFollowers] = useState<number | null>(null);
@@ -160,6 +160,7 @@ const Hero = () => {
                   href="https://github.com/codewithdhruba01"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onMouseEnter={() => tinyTick()}
                   className="w-10 h-10 sm:w-9 sm:h-9 shrink-0 rounded-full border border-border bg-card hover:bg-accent text-muted-foreground hover:text-foreground transition-all duration-200 flex items-center justify-center cursor-pointer shadow-sm"
                 >
                   <GithubIcon size="20" className="w-5 h-5 sm:w-[18px] sm:h-[18px] stroke-current" />
@@ -176,6 +177,7 @@ const Hero = () => {
                   href="https://x.com/codewithdhruba"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onMouseEnter={() => tinyTick()}
                   className="w-10 h-10 sm:w-9 sm:h-9 shrink-0 rounded-full border border-border bg-card hover:bg-accent text-muted-foreground hover:text-foreground transition-all duration-200 flex items-center justify-center cursor-pointer shadow-sm"
                 >
                   <XIcon size="18" className="w-[18px] h-[18px] sm:w-4 sm:h-4 fill-current" />
@@ -192,6 +194,7 @@ const Hero = () => {
                   href="https://www.linkedin.com/in/dhrubaraj-pati/"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onMouseEnter={() => tinyTick()}
                   className="w-10 h-10 sm:w-9 sm:h-9 shrink-0 rounded-full border border-border bg-card hover:bg-accent text-muted-foreground hover:text-foreground transition-all duration-200 flex items-center justify-center cursor-pointer shadow-sm"
                 >
                   <LinkedinIcon size={20} className="w-5 h-5 sm:w-[18px] sm:h-[18px]" />
