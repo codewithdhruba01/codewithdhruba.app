@@ -14,8 +14,18 @@ import ScrollReveal from './ui/ScrollReveal';
 import DitherBanner from './ui/DitherBanner';
 import { metricUp, tinyTick } from '../lib/sounds';
 
+const getKolkataTime = () =>
+  new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kolkata',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  })
+    .format(new Date())
+    .toLowerCase();
+
 const Hero = () => {
-  const [githubFollowers, setGithubFollowers] = useState<number | null>(null);
+  const [kolkataTime, setKolkataTime] = useState<string>(getKolkataTime);
   const [copiedTerminal, setCopiedTerminal] = useState(false);
   const [avatarTheme, setAvatarTheme] = useState<'logo' | 'avatar'>(() => {
     const saved = localStorage.getItem('avatar_theme');
@@ -38,25 +48,11 @@ const Hero = () => {
   };
 
   useEffect(() => {
-    // Fetch GitHub follower count dynamically using the configured GitHub username
-    fetch('https://api.github.com/users/codewithdhruba01')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data && typeof data.followers === 'number') {
-          setGithubFollowers(data.followers);
-        }
-      })
-      .catch((err) => console.error('Failed to fetch GitHub followers:', err));
+    const interval = setInterval(() => {
+      setKolkataTime(getKolkataTime());
+    }, 10000);
+    return () => clearInterval(interval);
   }, []);
-
-  // Format the followers count nicely
-  const formatFollowers = (count: number | null) => {
-    if (count === null) return '2.2k';
-    if (count >= 1000) {
-      return `${(count / 1000).toFixed(1)}k`;
-    }
-    return count.toString();
-  };
 
   return (
     <section
@@ -109,23 +105,10 @@ const Hero = () => {
             />
           </div>
 
-          <div className="pb-2 md:pb-4">
-            <Tooltip>
-              <TooltipTrigger>
-                <a
-                  href="https://github.com/codewithdhruba01"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-card/90 backdrop-blur-sm border border-border text-muted-foreground hover:text-foreground text-xs font-medium transition duration-200 select-none shadow-sm cursor-pointer"
-                >
-                  <GithubIcon size="14" className="stroke-current inline" />
-                  <span>{formatFollowers(githubFollowers)}</span>
-                </a>
-              </TooltipTrigger>
-              <TooltipContent side="top">
-                <p>Follow me!</p>
-              </TooltipContent>
-            </Tooltip>
+          <div className="pb-2 md:pb-3 flex items-center gap-1.5 text-[13px] sm:text-sm font-hanken font-normal text-muted-foreground select-none">
+            <span>Kolkata, IN</span>
+            <span className="h-3.5 w-[1px] bg-border" aria-hidden="true" />
+            <span className="tabular-nums">{kolkataTime}</span>
           </div>
         </div>
 
@@ -310,13 +293,6 @@ const Hero = () => {
         {/* Buttons */}
         <div className="flex flex-wrap items-center gap-3 mt-8 px-1">
           <Link
-            to="/resume"
-            className="flex items-center gap-2 sm:gap-1.5 px-4 py-2.5 sm:px-3.5 sm:py-2 font-hanken rounded-lg border border-input bg-background hover:bg-accent hover:text-accent-foreground text-foreground font-medium text-sm sm:text-xs transition-all duration-200 shadow-sm"
-          >
-            <FileText className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
-            Resume / CV
-          </Link>
-          <Link
             to="/about"
             className="flex items-center gap-2 sm:gap-1.5 px-4 py-2.5 sm:px-3.5 sm:py-2 font-hanken rounded-lg bg-neutral-800 dark:bg-foreground hover:bg-zinc-700 dark:hover:bg-foreground/90 text-white dark:text-background font-medium text-sm sm:text-xs transition-all duration-200 shadow-sm"
           >
@@ -326,6 +302,13 @@ const Hero = () => {
               className="w-[18px] h-[18px] sm:w-4 sm:h-4 rounded-full object-cover"
             />
             About Me
+          </Link>
+          <Link
+            to="/resume"
+            className="flex items-center gap-2 sm:gap-1.5 px-4 py-2.5 sm:px-3.5 sm:py-2 font-hanken rounded-lg border border-input bg-background hover:bg-accent hover:text-accent-foreground text-foreground font-medium text-sm sm:text-xs transition-all duration-200 shadow-sm"
+          >
+            <FileText className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+            Resume / CV
           </Link>
         </div>
       </ScrollReveal>
