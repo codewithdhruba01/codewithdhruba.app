@@ -47,7 +47,7 @@ const HoverInfo: React.FC<HoverInfoProps> = ({
         <>
             <span
                 ref={triggerRef}
-                className="cursor-pointer underline decoration-neutral-500 decoration-dotted underline-offset-4 hover:decoration-foreground hover:text-foreground transition-colors duration-300"
+                className="cursor-pointer hover:text-foreground transition-colors duration-300"
                 onMouseEnter={handleInteraction}
                 onClick={handleInteraction}
                 onMouseLeave={handleMouseLeave}

@@ -1,5 +1,25 @@
 import ScrollReveal from '../ui/ScrollReveal';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../ui/tooltip';
+import { tinyTick } from '../../lib/sounds';
+
+const WorkspaceDotLink = ({ href }: { href: string }) => (
+  <Tooltip>
+    <TooltipTrigger>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onMouseEnter={() => tinyTick()}
+        className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-border bg-transparent opacity-0 -translate-x-1.5 scale-90 group-hover/title:opacity-100 group-hover/title:translate-x-0 group-hover/title:scale-100 hover:border-muted-foreground transition-all duration-300 ease-out select-none cursor-pointer"
+      >
+        <span className="w-1.5 h-1.5 rounded-full bg-foreground"></span>
+      </a>
+    </TooltipTrigger>
+    <TooltipContent side="top">
+      <span className="text-xs font-mono">Link</span>
+    </TooltipContent>
+  </Tooltip>
+);
 
 export const AboutWorkspace = () => {
   return (
@@ -38,21 +58,7 @@ export const AboutWorkspace = () => {
                   <h4 className="text-lg md:text-xl font-bold font-outfit text-foreground">
                     MacBook 13"
                   </h4>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <a
-                        href="https://www.apple.com/macbook-pro/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-border bg-transparent opacity-0 -translate-x-1.5 scale-90 group-hover/title:opacity-100 group-hover/title:translate-x-0 group-hover/title:scale-100 hover:border-muted-foreground transition-all duration-300 ease-out select-none cursor-pointer"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-foreground"></span>
-                      </a>
-                    </TooltipTrigger>
-                    <TooltipContent side="top">
-                      <span className="text-xs font-mono">Link</span>
-                    </TooltipContent>
-                  </Tooltip>
+                  <WorkspaceDotLink href="https://www.apple.com/macbook-pro/" />
                 </div>
                 <p className="text-xs font-mono text-[#00DC82] mt-0.5">
                   M1 2023, 8GB Memory, 256GB SSD
@@ -70,21 +76,7 @@ export const AboutWorkspace = () => {
                   <h4 className="text-lg md:text-xl font-bold font-outfit text-foreground">
                     Infinix InBook X1 14"
                   </h4>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <a
-                        href="https://www.infinixmobility.com/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-border bg-transparent opacity-0 -translate-x-1.5 scale-90 group-hover/title:opacity-100 group-hover/title:translate-x-0 group-hover/title:scale-100 hover:border-muted-foreground transition-all duration-300 ease-out select-none cursor-pointer"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-foreground"></span>
-                      </a>
-                    </TooltipTrigger>
-                    <TooltipContent side="top">
-                      <span className="text-xs font-mono">Link</span>
-                    </TooltipContent>
-                  </Tooltip>
+                  <WorkspaceDotLink href="https://www.infinixmobility.com/" />
                 </div>
                 <p className="text-xs font-mono text-[#00DC82] mt-0.5">
                   Intel i5 10th Gen, 8GB RAM, 512GB SSD
@@ -100,21 +92,7 @@ export const AboutWorkspace = () => {
                   <h4 className="text-lg md:text-xl font-bold font-outfit text-foreground">
                     BenQ™ 2K
                   </h4>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <a
-                        href="https://www.benq.com/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-border bg-transparent opacity-0 -translate-x-1.5 scale-90 group-hover/title:opacity-100 group-hover/title:translate-x-0 group-hover/title:scale-100 hover:border-muted-foreground transition-all duration-300 ease-out select-none cursor-pointer"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-foreground"></span>
-                      </a>
-                    </TooltipTrigger>
-                    <TooltipContent side="top">
-                      <span className="text-xs font-mono">Link</span>
-                    </TooltipContent>
-                  </Tooltip>
+                  <WorkspaceDotLink href="https://www.benq.com/" />
                 </div>
                 <p className="text-xs font-mono text-[#00DC82] mt-0.5">
                   27 Inch Monitor
@@ -131,21 +109,7 @@ export const AboutWorkspace = () => {
                   <h4 className="text-lg md:text-xl font-bold font-outfit text-foreground">
                     AMKETTE Mouse
                   </h4>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <a
-                        href="https://www.amkette.com/collections/xs-flow-series/products/xs-flow-plus-wireless-mouse"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-border bg-transparent opacity-0 -translate-x-1.5 scale-90 group-hover/title:opacity-100 group-hover/title:translate-x-0 group-hover/title:scale-100 hover:border-muted-foreground transition-all duration-300 ease-out select-none cursor-pointer"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-foreground"></span>
-                      </a>
-                    </TooltipTrigger>
-                    <TooltipContent side="top">
-                      <span className="text-xs font-mono">Link</span>
-                    </TooltipContent>
-                  </Tooltip>
+                  <WorkspaceDotLink href="https://www.amkette.com/collections/xs-flow-series/products/xs-flow-plus-wireless-mouse" />
                 </div>
                 <p className="text-xs font-mono text-[#00DC82] mt-0.5">
                   XS Series Flow{' '}
@@ -162,21 +126,7 @@ export const AboutWorkspace = () => {
                   <h4 className="text-lg md:text-xl font-bold font-outfit text-foreground">
                     Kreo Hive75
                   </h4>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <a
-                        href="https://kreo-tech.com/collections/mechanical-keyboards/products/hive75-v2-black-purple-wired-mechanical-gaming-keyboard"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-border bg-transparent opacity-0 -translate-x-1.5 scale-90 group-hover/title:opacity-100 group-hover/title:translate-x-0 group-hover/title:scale-100 hover:border-muted-foreground transition-all duration-300 ease-out select-none cursor-pointer"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-foreground"></span>
-                      </a>
-                    </TooltipTrigger>
-                    <TooltipContent side="top">
-                      <span className="text-xs font-mono">Link</span>
-                    </TooltipContent>
-                  </Tooltip>
+                  <WorkspaceDotLink href="https://kreo-tech.com/collections/mechanical-keyboards/products/hive75-v2-black-purple-wired-mechanical-gaming-keyboard" />
                 </div>
                 <p className="text-xs font-mono text-[#00DC82] mt-0.5">
                   V2 Black Purple • Mechanical Keyboard
@@ -204,21 +154,7 @@ export const AboutWorkspace = () => {
                   <h4 className="text-lg md:text-xl font-bold font-outfit text-foreground">
                     Engineered Wood Office Desk
                   </h4>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <a
-                        href="https://amzn.in/d/0h3ilZMp"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-border bg-transparent opacity-0 -translate-x-1.5 scale-90 group-hover/title:opacity-100 group-hover/title:translate-x-0 group-hover/title:scale-100 hover:border-muted-foreground transition-all duration-300 ease-out select-none cursor-pointer"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-foreground"></span>
-                      </a>
-                    </TooltipTrigger>
-                    <TooltipContent side="top">
-                      <span className="text-xs font-mono">Link</span>
-                    </TooltipContent>
-                  </Tooltip>
+                  <WorkspaceDotLink href="https://amzn.in/d/0h3ilZMp" />
                 </div>
                 <p className="text-xs font-mono text-[#00DC82] mt-0.5">
                   120cm x 80cm
@@ -236,21 +172,7 @@ export const AboutWorkspace = () => {
                   <h4 className="text-lg md:text-xl font-bold font-outfit text-foreground">
                     Green Soul Ergonomic Chair
                   </h4>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <a
-                        href="https://www.greensoul.online/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-border bg-transparent opacity-0 -translate-x-1.5 scale-90 group-hover/title:opacity-100 group-hover/title:translate-x-0 group-hover/title:scale-100 hover:border-muted-foreground transition-all duration-300 ease-out select-none cursor-pointer"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-foreground"></span>
-                      </a>
-                    </TooltipTrigger>
-                    <TooltipContent side="top">
-                      <span className="text-xs font-mono">Link</span>
-                    </TooltipContent>
-                  </Tooltip>
+                  <WorkspaceDotLink href="https://www.greensoul.online/" />
                 </div>
                 <p className="text-muted-foreground font-satoshi text-sm md:text-base leading-relaxed mt-2">
                   An incredibly comfortable and highly supportive ergonomic
@@ -275,21 +197,7 @@ export const AboutWorkspace = () => {
                   <h4 className="text-lg md:text-xl font-bold font-outfit text-foreground">
                     Soundcore Anker H30i
                   </h4>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <a
-                        href="https://www.soundcore.com/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-border bg-transparent opacity-0 -translate-x-1.5 scale-90 group-hover/title:opacity-100 group-hover/title:translate-x-0 group-hover/title:scale-100 hover:border-muted-foreground transition-all duration-300 ease-out select-none cursor-pointer"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-foreground"></span>
-                      </a>
-                    </TooltipTrigger>
-                    <TooltipContent side="top">
-                      <span className="text-xs font-mono">Link</span>
-                    </TooltipContent>
-                  </Tooltip>
+                  <WorkspaceDotLink href="https://www.soundcore.com/" />
                 </div>
                 <p className="text-muted-foreground font-satoshi text-sm md:text-base leading-relaxed mt-2">
                   Lightweight wireless headphones with long battery life,
@@ -301,21 +209,7 @@ export const AboutWorkspace = () => {
                   <h4 className="text-lg md:text-xl font-bold font-outfit text-foreground">
                     AKR 1740
                   </h4>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <a
-                        href="https://www.google.com/search?q=AKR+1740+Desk+Lamp"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-border bg-transparent opacity-0 -translate-x-1.5 scale-90 group-hover/title:opacity-100 group-hover/title:translate-x-0 group-hover/title:scale-100 hover:border-muted-foreground transition-all duration-300 ease-out select-none cursor-pointer"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-foreground"></span>
-                      </a>
-                    </TooltipTrigger>
-                    <TooltipContent side="top">
-                      <span className="text-xs font-mono">Link</span>
-                    </TooltipContent>
-                  </Tooltip>
+                  <WorkspaceDotLink href="https://www.google.com/search?q=AKR+1740+Desk+Lamp" />
                 </div>
                 <p className="text-xs font-mono text-[#00DC82] mt-0.5">
                   Desk Lamp
