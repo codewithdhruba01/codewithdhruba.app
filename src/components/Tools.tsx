@@ -2,6 +2,7 @@ import { Settings, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ScrollReveal from './ui/ScrollReveal';
 import BrandCursorIcon from './svgs/BrandCursorIcon';
+import { tinyTick } from '../lib/sounds';
 
 const GetInTouch = () => {
   return (
@@ -20,6 +21,7 @@ const GetInTouch = () => {
           <ScrollReveal delay={0.1}>
             <Link
               to="/gears"
+              onMouseEnter={() => tinyTick()}
               className="group flex items-center justify-between w-full py-3.5 px-4 sm:p-5 rounded-xl border border-border bg-card transition-all duration-300 hover:bg-accent"
             >
               <div className="flex items-center gap-3 sm:gap-4 min-w-0">
@@ -44,6 +46,7 @@ const GetInTouch = () => {
           <ScrollReveal delay={0.2}>
             <Link
               to="/extensions"
+              onMouseEnter={() => tinyTick()}
               className="group flex items-center justify-between w-full py-3.5 px-4 sm:p-5 rounded-xl border border-border bg-card transition-all duration-300 hover:bg-accent"
             >
               <div className="flex items-center gap-3 sm:gap-4 min-w-0">

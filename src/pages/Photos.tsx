@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { photos } from '../data/photos';
 import { commentService } from '../lib/supabase';
 import ScrollReveal from '../components/ui/ScrollReveal';
-import { softThump, playAudioFile } from '../lib/sounds';
+import { softThump, like, playAudioFile } from '../lib/sounds';
 
 interface Dimensions {
   width: number;
@@ -162,6 +162,7 @@ const Photos = () => {
   const handleLoveClick = async (photoId: number, e?: React.MouseEvent | React.TouchEvent) => {
     if (e) e.stopPropagation();
 
+    like();
     setShowHeart((prev) => ({ ...prev, [photoId]: true }));
     setTimeout(() => {
       setShowHeart((prev) => ({ ...prev, [photoId]: false }));

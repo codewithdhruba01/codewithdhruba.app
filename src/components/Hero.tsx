@@ -322,10 +322,11 @@ const Hero = () => {
             <br />
             <Link
               to="/resume"
-              className="inline-flex items-center gap-1 text-foreground font-medium underline underline-offset-4 decoration-border hover:decoration-foreground transition-colors mt-1"
+              onMouseEnter={() => tinyTick()}
+              className="group inline-flex items-center gap-1.5 text-[15px] sm:text-[15.5px] font-normal text-foreground hover:text-foreground/65 no-underline transition-colors duration-200 mt-1"
             >
               <span>View Resume / CV</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 ease-out" />
             </Link>
           </p>
 
@@ -333,6 +334,7 @@ const Hero = () => {
             Open to impactful roles and collaborations.{' '}
             <Link
               to="/contact"
+              onMouseEnter={() => tinyTick()}
               className="text-foreground font-medium underline underline-offset-4 decoration-border hover:decoration-foreground transition-colors"
             >
               Let&apos;s talk.

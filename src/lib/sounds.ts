@@ -661,7 +661,10 @@ interface SoundDef {
   play: (x: AudioContext, o: AudioNode, t: number, r: number) => void;
 }
 
-const SOUNDS: Record<'mouse-click' | 'search-tap' | 'loading-tick' | 'metric-up' | 'pop' | 'tiny-tick' | 'soft-thump', SoundDef> = {
+const SOUNDS: Record<
+  'mouse-click' | 'search-tap' | 'loading-tick' | 'metric-up' | 'pop' | 'tiny-tick' | 'soft-thump' | 'like',
+  SoundDef
+> = {
   'mouse-click': {
     gain: 1.6,
     play: (x, o, t, _r) => {
@@ -731,6 +734,14 @@ const SOUNDS: Record<'mouse-click' | 'search-tap' | 'loading-tick' | 'metric-up'
       // a palm on a cushion: low, slow, sinking
       tone(x, o, t, { f: 140 * r, f2: 58, glide: 0.12, peak: 0.55, attack: 0.007, decay: 0.16 });
       noise(x, o, t, { type: 'lowpass', freq: 380, q: 0.7, peak: 0.22, attack: 0.006, decay: 0.06 });
+    },
+  },
+  like: {
+    gain: 0.897,
+    play: (x, o, t, r) => {
+      // pop-pop, the second bigger and higher: a little heart jump
+      drip(x, o, t, 480 * r, 1000 * r, 0.03, 0.26, 0.05);
+      drip(x, o, t + 0.075, 640 * r, 1500 * r, 0.035, 0.38, 0.08);
     },
   },
 };
@@ -844,4 +855,8 @@ export function tinyTick(opts?: { pitch?: number; volume?: number; space?: numbe
 
 export function softThump(opts?: { pitch?: number; volume?: number; space?: number }) {
   playSound('soft-thump', opts);
+}
+
+export function like(opts?: { pitch?: number; volume?: number; space?: number }) {
+  playSound('like', opts);
 }

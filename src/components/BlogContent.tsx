@@ -15,6 +15,7 @@ import ReadingProgressPill from './ui/ReadingProgressPill';
 import Subscribe from './ui/Subscribe';
 import ZoomControls from './ui/ZoomControls';
 import BlogReactions from './ui/BlogReactions';
+import { loadingTick } from '../lib/sounds';
 
 const mdxModules = import.meta.glob('../content/blog/*.mdx');
 
@@ -49,6 +50,7 @@ const CodeBlock = ({ children, className }: any) => {
   }, [children, className]);
 
   const handleCopy = () => {
+    loadingTick();
     const textToCopy = codeRef.current?.innerText || (typeof children === 'string' ? children : children?.toString() || '');
     navigator.clipboard.writeText(textToCopy).then(() => {
       setCopied(true);

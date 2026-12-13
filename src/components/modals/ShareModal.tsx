@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X, Copy } from 'lucide-react';
 import { XIcon, LinkedinIcon } from '../icons/SocialIcons';
+import { loadingTick } from '../../lib/sounds';
 
 interface ShareModalProps {
   isOpen: boolean;
@@ -66,6 +67,7 @@ const ShareModal = ({ isOpen, onClose, title, slug }: ShareModalProps) => {
   };
 
   const copyToClipboard = async () => {
+    loadingTick();
     try {
       await navigator.clipboard.writeText(getShareUrl());
       setCopied(true);
