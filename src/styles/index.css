@@ -90,6 +90,16 @@ body {
   color: hsl(var(--foreground));
 }
 
+::selection {
+  background-color: #363638;
+  color: #fafafa;
+}
+
+::-moz-selection {
+  background-color: #363638;
+  color: #fafafa;
+}
+
 /* Improved mobile responsiveness */
 @media (max-width: 768px) {
   h1 {

@@ -4,6 +4,7 @@ import { Search } from 'lucide-react';
 import { books } from './Bookshelf';
 import useThemeStore from '../store/useThemeStore';
 import useUIStore from '../store/useUIStore';
+import { playAudioFile } from '../lib/sounds';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -81,11 +82,8 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose: propOn
     item.action();
   };
 
-  // Play click audio sound from public/Audio/
   const playClickSound = () => {
-    const audio = new Audio('/Audio/mouse-click.mp3');
-    audio.volume = 0.07; // Soft, subtle click volume
-    audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
+    playAudioFile('/Audio/mouse-click.mp3', 0.07);
   };
 
   // Define all search items with proper categorization

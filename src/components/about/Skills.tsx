@@ -70,10 +70,7 @@ const Skills = () => {
     <section id="skills" className="pt-8 pb-8 bg-background">
       <div className="max-w-[690px] mx-auto w-full px-6">
         <ScrollReveal className="mb-8">
-          <p className="text-lg text-muted-foreground font-outfit text-left">
-            Latest
-          </p>
-          <h2 className="text-3xl font-extrabold font-bricolage text-foreground text-left">
+          <h2 className="text-2xl md:text-2xl font-extrabold text-foreground text-left font-hanken">
             Tech Stack
           </h2>
         </ScrollReveal>

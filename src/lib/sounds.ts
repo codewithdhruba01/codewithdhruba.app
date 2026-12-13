@@ -772,10 +772,42 @@ function voice(
   s.play(x, g, t, Math.pow(2, pitch / 12));
 }
 
+const SOUND_STORAGE_KEY = 'sound_enabled';
+
+export function getSoundEnabled(): boolean {
+  if (typeof window === 'undefined') return true;
+  try {
+    return localStorage.getItem(SOUND_STORAGE_KEY) !== 'false';
+  } catch {
+    return true;
+  }
+}
+
+export function setSoundEnabled(enabled: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(SOUND_STORAGE_KEY, String(enabled));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function playAudioFile(src: string, volume = 0.07): void {
+  if (!getSoundEnabled()) return;
+  try {
+    const audio = new Audio(src);
+    audio.volume = volume;
+    audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
+  } catch {
+    // Ignore audio errors when playback is unavailable or blocked
+  }
+}
+
 function playSound(
   name: keyof typeof SOUNDS,
   { pitch = 0, volume = 0.25, space = 0.22 } = {}
 ) {
+  if (!getSoundEnabled()) return;
   try {
     const { ctx: x, out: output } = ready();
     output.wet.gain.value = space;

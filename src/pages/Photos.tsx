@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { photos } from '../data/photos';
 import { commentService } from '../lib/supabase';
 import ScrollReveal from '../components/ui/ScrollReveal';
-import { softThump } from '../lib/sounds';
+import { softThump, playAudioFile } from '../lib/sounds';
 
 interface Dimensions {
   width: number;
@@ -29,9 +29,7 @@ const Photos = () => {
   const userId = 'photos-user-' + Math.random().toString(36).substr(2, 9);
 
   const playClickSound = () => {
-    const audio = new Audio('/Audio/mouse-click.mp3');
-    audio.volume = 0.07;
-    audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
+    playAudioFile('/Audio/mouse-click.mp3', 0.07);
   };
 
   const activePhoto =

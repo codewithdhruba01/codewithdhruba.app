@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { GitMerge, GitPullRequest, GitPullRequestClosed } from 'lucide-react';
 import ScrollReveal from './ui/ScrollReveal';
-import { loadingTick } from '../lib/sounds';
+import { loadingTick, playAudioFile } from '../lib/sounds';
 
 type PRState = 'merged' | 'open' | 'closed';
 
@@ -58,9 +58,7 @@ const GitHubPullRequests = () => {
   const [showAll, setShowAll] = useState<boolean>(false);
 
   const playClickSound = () => {
-    const audio = new Audio('/Audio/mouse-click.mp3');
-    audio.volume = 0.07;
-    audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
+    playAudioFile('/Audio/mouse-click.mp3', 0.07);
   };
 
   useEffect(() => {

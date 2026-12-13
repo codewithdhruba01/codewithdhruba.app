@@ -10,6 +10,7 @@ import {
 import { VisualStudioCode } from '../components/svgs/VisualStudioCode';
 import { Chrome } from '../components/svgs/Chrome';
 import ScrollReveal from '../components/ui/ScrollReveal';
+import { playAudioFile } from '../lib/sounds';
 
 export default function Gears() {
   const [copied, setCopied] = useState<string | null>(null);
@@ -18,11 +19,8 @@ export default function Gears() {
     window.scrollTo(0, 0);
   }, []);
 
-  // Play click audio sound from public/Audio/
   const playClickSound = () => {
-    const audio = new Audio('/Audio/link_sound.mp3');
-    audio.volume = 0.05; // Soft, subtle click volume
-    audio.play().catch((err) => console.log('Audio play blocked or failed:', err));
+    playAudioFile('/Audio/link_sound.mp3', 0.05);
   };
 
   const handleCopy = (text: string) => {
