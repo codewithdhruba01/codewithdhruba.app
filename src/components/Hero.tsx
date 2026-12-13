@@ -145,7 +145,7 @@ const Hero = () => {
 
         {/* Name, Title, Buttons & Icons aligned vertically like reference layout */}
         <div className="mt-5 px-1">
-          <h2 className="text-[28px] sm:text-3xl font-bricolage font-extrabold tracking-tight text-foreground flex items-center gap-2">
+          <h2 className="text-[28px] sm:text-2xl font-hanken font-bold tracking-tight text-foreground flex items-center gap-2">
             <span>Dhrubaraj Pati</span>
             <Tooltip>
               <TooltipTrigger>

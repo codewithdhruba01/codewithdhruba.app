@@ -10,7 +10,7 @@ import {
 import { VisualStudioCode } from '../components/svgs/VisualStudioCode';
 import { Chrome } from '../components/svgs/Chrome';
 import ScrollReveal from '../components/ui/ScrollReveal';
-import { playAudioFile } from '../lib/sounds';
+import { loadingTick, tinyTick } from '../lib/sounds';
 
 export default function Gears() {
   const [copied, setCopied] = useState<string | null>(null);
@@ -19,12 +19,8 @@ export default function Gears() {
     window.scrollTo(0, 0);
   }, []);
 
-  const playClickSound = () => {
-    playAudioFile('/Audio/link_sound.mp3', 0.05);
-  };
-
   const handleCopy = (text: string) => {
-    playClickSound();
+    loadingTick();
     navigator.clipboard.writeText(text);
     setCopied(text);
     setTimeout(() => setCopied(null), 1500);
@@ -179,11 +175,13 @@ export default function Gears() {
                   <a
                     href={ext.url}
                     target="_blank"
-                    className="text-muted-foreground hover:text-foreground transition font-supreme"
+                    rel="noopener noreferrer"
+                    onMouseEnter={() => tinyTick()}
+                    className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition font-supreme"
                   >
-                    {ext.name}
+                    <span>{ext.name}</span>
+                    <ArrowUpRight className="w-4 h-4 shrink-0" />
                   </a>
-                  <ArrowUpRight className="w-4 h-4 text-muted-foreground hover:text-foreground" />
                 </ScrollReveal>
               ))}
             </ul>
