@@ -329,7 +329,7 @@ const Hero = () => {
             >
               <span>Twitter</span>
             </a>{' '}
-            on read my {' '}
+            or read my {' '}
             <Link
               to="/resume"
               onMouseEnter={() => tinyTick()}

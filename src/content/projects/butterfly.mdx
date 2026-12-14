@@ -1,4 +1,5 @@
 import RagWorkflowDiagram from '../../components/ui/RagWorkflowDiagram';
+import DbArchitectureDiagram from '../../components/ui/DbArchitectureDiagram';
 
 **Butterfly.ai** is an open-source AI knowledge workspace built around Retrieval-Augmented Generation (RAG). Instead of relying solely on an LLM's pretrained knowledge, Butterfly retrieves relevant context from your documents, images, websites, and connected Google Drive files before generating answers backed by verifiable inline citations.
 
@@ -67,6 +68,42 @@ Under the hood, Butterfly turns raw files and queries into cited answers across 
 - **Context Assembly:** Packs top reranked chunks and parent context into a mode-specific prompt.
 - **LLM Generation & Citations:** Generates grounded answers via Google Gemini (with AgentRouter / DeepSeek fallback) and links inline source references.
 - **Token Streaming & Chat UI:** Streams tokens over Server-Sent Events (SSE) directly into the React Markdown chat interface.
+
+## Database Architecture
+
+Butterfly uses relational and vector storage for different types of application data.
+
+### Relational Database
+
+PostgreSQL is used for production, while SQLite supports local development.
+
+The relational database manages:
+
+- User accounts.
+- Authentication sessions.
+- Conversation threads.
+- Chat messages.
+- Source metadata.
+- Google OAuth credentials.
+
+### Vector Database
+
+ChromaDB stores document embeddings and associated metadata.
+
+It supports:
+
+- Persistent vector collections.
+- Semantic similarity search.
+- User-scoped retrieval.
+- Document-level metadata filtering.
+
+### Storage Workflow
+
+<div className="mb-8 mt-6 p-1.5 md:p-2.5 rounded-2xl bg-card border border-border backdrop-blur-md shadow-xl">
+  <div className="rounded-xl overflow-hidden border border-border bg-muted/40 p-2 sm:p-4">
+    <DbArchitectureDiagram />
+  </div>
+</div>
 
 ## Tech Stack
 
