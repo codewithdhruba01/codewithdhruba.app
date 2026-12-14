@@ -9,11 +9,19 @@ interface ReadingProgressPillProps {
 export default function ReadingProgressPill({ postTitle, isHidden = false }: ReadingProgressPillProps) {
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [activeHeading, setActiveHeading] = useState<string>('');
+  const [activeHeadingIndex, setActiveHeadingIndex] = useState<number>(-1);
   const activeHeadingIndexRef = useRef<number>(-1);
   const [direction, setDirection] = useState<'up' | 'down'>('down');
   const [isVisible, setIsVisible] = useState<boolean>(false);
 
   useEffect(() => {
+    activeHeadingIndexRef.current = -1;
+    setActiveHeadingIndex(-1);
+    setActiveHeading('');
+
+    const headingSelector =
+      '.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6, .book-content h1, .book-content h2, .book-content h3, .book-content h4, .book-content h5, .book-content h6';
+
     const handleScroll = () => {
       // 1. Calculate Scroll Progress
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -23,23 +31,26 @@ export default function ReadingProgressPill({ postTitle, isHidden = false }: Rea
         setScrollProgress(Math.min(100, Math.max(0, progress)));
       }
 
-      // 2. Find Active Heading
-      const headings = Array.from(document.querySelectorAll('.prose h2, .prose h3, .book-content h3, .book-content h4'));
+      // 2. Find Active Heading across all heading levels (h1-h6)
+      const headings = Array.from(document.querySelectorAll(headingSelector));
       let currentActiveIndex = -1;
       let currentActiveText = '';
-      const triggerTop = 150; // offset in pixels from viewport top
+      const triggerTop = 160; // offset in pixels from viewport top
 
       for (let i = 0; i < headings.length; i++) {
+        const text = headings[i].textContent?.trim() || '';
+        if (!text) continue;
         const rect = headings[i].getBoundingClientRect();
         if (rect.top <= triggerTop) {
           currentActiveIndex = i;
-          currentActiveText = headings[i].textContent || '';
+          currentActiveText = text;
         } else {
           break;
         }
       }
 
       setActiveHeading(currentActiveText);
+      setActiveHeadingIndex(currentActiveIndex);
 
       // Update direction and index ref
       if (currentActiveIndex !== activeHeadingIndexRef.current) {
@@ -51,16 +62,24 @@ export default function ReadingProgressPill({ postTitle, isHidden = false }: Rea
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+
+    // Re-sync once lazy-loaded MDX content renders headings into the DOM
+    const contentRoot = document.querySelector('.prose, .book-content') || document.body;
+    const observer = new MutationObserver(() => {
+      handleScroll();
+    });
+    observer.observe(contentRoot, { childList: true, subtree: true });
+
     // Initial call
     handleScroll();
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      observer.disconnect();
+    };
   }, [postTitle]);
-
-  const truncateText = (text: string, maxLength: number = 30) => {
-    if (text.length <= maxLength) return text;
-    return text.substring(0, maxLength) + '...';
-  };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -85,7 +104,7 @@ export default function ReadingProgressPill({ postTitle, isHidden = false }: Rea
           <div className="relative overflow-hidden h-5 flex-grow select-none ml-1 pr-2">
             <AnimatePresence mode="popLayout" custom={direction}>
               <motion.span
-                key={displayTitle}
+                key={`${activeHeadingIndex}-${displayTitle}`}
                 custom={direction}
                 variants={{
                   initial: (dir: 'up' | 'down') => ({
@@ -107,7 +126,7 @@ export default function ReadingProgressPill({ postTitle, isHidden = false }: Rea
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 className="absolute text-sm text-foreground font-medium font-hanken truncate w-full tracking-wide text-left block"
               >
-                {truncateText(displayTitle, 24)}
+                {displayTitle}
               </motion.span>
             </AnimatePresence>
           </div>
