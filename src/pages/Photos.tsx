@@ -254,17 +254,17 @@ const Photos = () => {
 
                     {/* Like Button on Top-Left of Card */}
                     <motion.button
-                      whileTap={{ scale: 0.85 }}
+                      whileTap={{ scale: 0.9 }}
                       onClick={(e) => handleLoveClick(photo.id, e)}
                       disabled={isLoved || lovingPhoto}
                       aria-label={isLoved ? 'Already loved' : 'Like photo'}
-                      className={`absolute top-2 left-2 z-10 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/45 backdrop-blur-md border border-white/10 text-white text-[10px] sm:text-[11px] font-hanken font-medium transition-all duration-200 ${
-                        isLoved ? 'cursor-default' : 'hover:bg-black/65 cursor-pointer'
+                      className={`absolute top-2 left-2 z-10 flex items-center gap-1 px-2 py-0.5 rounded-full liquid-glass liquid-glass-interactive text-[10px] sm:text-[11px] font-hanken font-medium ${
+                        isLoved ? 'cursor-default' : 'cursor-pointer'
                       }`}
                     >
                       <Heart
-                        className={`w-3 h-3 sm:w-3.5 sm:h-3.5 transition-colors ${
-                          isLoved ? 'text-red-500 fill-red-500' : 'text-white/85'
+                        className={`w-3 h-3 sm:w-3.5 sm:h-3.5 transition-colors drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)] ${
+                          isLoved ? 'text-red-500 fill-red-500' : 'text-white/95'
                         }`}
                       />
                       <span className="tabular-nums">{photoLoveCounts[photo.id] || 0}</span>
@@ -306,7 +306,7 @@ const Photos = () => {
             {/* Top-Left Counter Pill */}
             <div
               onClick={(e) => e.stopPropagation()}
-              className="fixed top-4 left-4 sm:top-6 sm:left-6 z-[110] px-3 py-1.5 rounded-full bg-[#1C1C1E]/90 border border-white/10 text-white/90 text-xs font-hanken font-medium tabular-nums backdrop-blur-md select-none"
+              className="fixed top-4 left-4 sm:top-6 sm:left-6 z-[110] px-3.5 py-1.5 rounded-full liquid-glass text-xs font-hanken font-medium tabular-nums select-none"
             >
               {lightboxIndex + 1} / {photos.length}
             </div>
@@ -318,9 +318,9 @@ const Photos = () => {
                 handleClosePopup();
               }}
               aria-label="Close preview"
-              className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[110] w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1C1C1E]/90 hover:bg-[#2C2C2E] border border-white/10 text-white/90 flex items-center justify-center transition-colors cursor-pointer backdrop-blur-md"
+              className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[110] w-9 h-9 sm:w-10 sm:h-10 rounded-full liquid-glass liquid-glass-interactive flex items-center justify-center cursor-pointer"
             >
-              <X className="w-4 h-4 sm:w-5 sm:h-5" />
+              <X className="w-4 h-4 sm:w-5 sm:h-5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]" />
             </button>
 
             {/* Previous Arrow */}
@@ -331,9 +331,9 @@ const Photos = () => {
                   handlePrevPopup();
                 }}
                 aria-label="Previous photo"
-                className="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-[110] w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1C1C1E]/85 hover:bg-[#2C2C2E] border border-white/10 text-white/90 flex items-center justify-center transition-colors cursor-pointer backdrop-blur-md"
+                className="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-[110] w-9 h-9 sm:w-10 sm:h-10 rounded-full liquid-glass liquid-glass-interactive flex items-center justify-center cursor-pointer"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="w-5 h-5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]" />
               </button>
             )}
 
@@ -345,9 +345,9 @@ const Photos = () => {
                   handleNextPopup();
                 }}
                 aria-label="Next photo"
-                className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-[110] w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1C1C1E]/85 hover:bg-[#2C2C2E] border border-white/10 text-white/90 flex items-center justify-center transition-colors cursor-pointer backdrop-blur-md"
+                className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-[110] w-9 h-9 sm:w-10 sm:h-10 rounded-full liquid-glass liquid-glass-interactive flex items-center justify-center cursor-pointer"
               >
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="w-5 h-5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]" />
               </button>
             )}
 
@@ -383,23 +383,23 @@ const Photos = () => {
 
               {/* Like Button positioned on top-left corner of the popup photo */}
               <motion.button
-                whileTap={{ scale: 0.85 }}
+                whileTap={{ scale: 0.9 }}
                 onClick={(e) => handleLoveClick(activePhoto.id, e)}
                 onTouchStart={(e) => e.stopPropagation()}
                 onTouchEnd={(e) => e.stopPropagation()}
                 disabled={userLovedPhotos.has(activePhoto.id) || lovingPhoto}
                 aria-label={userLovedPhotos.has(activePhoto.id) ? 'Already loved' : 'Like photo'}
-                className={`absolute top-3 left-3 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-white text-xs font-hanken font-medium transition-all duration-200 ${
+                className={`absolute top-3 left-3 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full liquid-glass liquid-glass-interactive text-xs font-hanken font-medium ${
                   userLovedPhotos.has(activePhoto.id)
                     ? 'cursor-default'
-                    : 'hover:bg-black/65 cursor-pointer'
+                    : 'cursor-pointer'
                 }`}
               >
                 <Heart
-                  className={`w-4 h-4 transition-colors ${
+                  className={`w-4 h-4 transition-colors drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)] ${
                     userLovedPhotos.has(activePhoto.id)
                       ? 'text-red-500 fill-red-500'
-                      : 'text-white/85'
+                      : 'text-white/95'
                   }`}
                 />
                 <span className="tabular-nums">{photoLoveCounts[activePhoto.id] || 0}</span>
