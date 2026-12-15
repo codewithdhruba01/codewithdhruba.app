@@ -59,7 +59,7 @@ const Subscribe: React.FC<SubscribeProps> = ({
       }
 
       // Success
-      onSubscriptionSuccess();
+      onSubscriptionSuccess(email);
     } catch (err: any) {
       console.error('Subscription error:', err);
       // Fallback or show error
@@ -87,7 +87,7 @@ const Subscribe: React.FC<SubscribeProps> = ({
       }
       localSubs.push(emailAddr);
       localStorage.setItem('local_subscribers', JSON.stringify(localSubs));
-      onSubscriptionSuccess();
+      onSubscriptionSuccess(emailAddr);
     } catch (e) {
       setStatus('error');
       setErrorMessage('Something went wrong. Please try again.');
@@ -95,11 +95,24 @@ const Subscribe: React.FC<SubscribeProps> = ({
     }
   };
 
-  const onSubscriptionSuccess = () => {
+  const onSubscriptionSuccess = (subscribedEmail: string) => {
     setStatus('success');
     setIsSubscribed(true);
     localStorage.setItem('is_newsletter_subscribed', 'true');
     setEmail('');
+
+    fetch('/api/notify', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      keepalive: true,
+      body: JSON.stringify({
+        type: 'subscribe',
+        email: subscribedEmail,
+        postTitle,
+      }),
+    }).catch(() => {});
   };
 
   // Truncate title for the notification preview card

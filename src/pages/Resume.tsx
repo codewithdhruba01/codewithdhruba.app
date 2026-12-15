@@ -57,6 +57,23 @@ const Resume = () => {
   }, []);
 
   const handleDownload = () => {
+    const device = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+      ? 'Mobile'
+      : 'Desktop';
+
+    fetch('/api/notify', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      keepalive: true,
+      body: JSON.stringify({
+        type: 'resume_download',
+        device,
+        referrer: document.referrer || undefined,
+      }),
+    }).catch(() => {});
+
     const link = document.createElement('a');
     link.href = pdfDownloadUrl;
     link.download = 'Dhrubaraj_Resume.pdf';

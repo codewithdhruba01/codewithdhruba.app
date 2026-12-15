@@ -8,44 +8,49 @@ const apiFallback = () => ({
   name: 'api-fallback',
   configureServer(server: any) {
     dns.setDefaultResultOrder('ipv4first')
-    server.middlewares.use('/api/contact', async (req: any, res: any) => {
-      if (req.method !== 'POST') {
-        res.statusCode = 405;
-        res.setHeader('Content-Type', 'application/json');
-        res.end(JSON.stringify({ error: 'Method Not Allowed' }));
-        return;
-      }
-
-      try {
-        const chunks: Buffer[] = [];
-        for await (const chunk of req) {
-          chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-        }
-
-        const rawBody = Buffer.concat(chunks).toString('utf-8');
-        let payload = {};
-        try {
-          payload = rawBody ? JSON.parse(rawBody) : {};
-        } catch {
-          res.statusCode = 400;
+    const registerTelegramPostRoute = (route: string, fnName: string) => {
+      server.middlewares.use(route, async (req: any, res: any) => {
+        if (req.method !== 'POST') {
+          res.statusCode = 405;
           res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify({ error: 'Invalid JSON request body.' }));
+          res.end(JSON.stringify({ error: 'Method Not Allowed' }));
           return;
         }
 
-        const env = loadEnv('', process.cwd(), '');
-        const { sendContactToTelegram } = await server.ssrLoadModule('/api/_telegram.ts');
-        const result = await sendContactToTelegram(payload, env);
+        try {
+          const chunks: Buffer[] = [];
+          for await (const chunk of req) {
+            chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+          }
 
-        res.statusCode = result.status;
-        res.setHeader('Content-Type', 'application/json');
-        res.end(JSON.stringify(result.body));
-      } catch {
-        res.statusCode = 500;
-        res.setHeader('Content-Type', 'application/json');
-        res.end(JSON.stringify({ error: 'Failed to process contact request.' }));
-      }
-    });
+          const rawBody = Buffer.concat(chunks).toString('utf-8');
+          let payload = {};
+          try {
+            payload = rawBody ? JSON.parse(rawBody) : {};
+          } catch {
+            res.statusCode = 400;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ error: 'Invalid JSON request body.' }));
+            return;
+          }
+
+          const env = loadEnv('', process.cwd(), '');
+          const mod = await server.ssrLoadModule('/api/_telegram.ts');
+          const result = await mod[fnName](payload, env);
+
+          res.statusCode = result.status;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(JSON.stringify(result.body));
+        } catch {
+          res.statusCode = 500;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(JSON.stringify({ error: 'Failed to process notification request.' }));
+        }
+      });
+    };
+
+    registerTelegramPostRoute('/api/contact', 'sendContactToTelegram');
+    registerTelegramPostRoute('/api/notify', 'sendSiteNotificationToTelegram');
 
     server.middlewares.use('/api/github', async (req: any, res: any) => {
       try {
