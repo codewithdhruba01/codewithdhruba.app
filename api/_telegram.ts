@@ -154,7 +154,7 @@ export async function sendContactToTelegram(
     '<b>Message:</b>',
     escapeHtml(message),
     '',
-    '<i>Sent from codewithdhruba.app</i>',
+    '<i>Sent from codewithdhruba.in</i>',
   ].join('\n');
 
   return sendTelegramHtml(formattedText, env);
@@ -182,7 +182,7 @@ export async function sendSiteNotificationToTelegram(
       ...(postTitle ? [`<b>Post:</b> ${escapeHtml(postTitle)}`] : []),
       `<b>Time (IST):</b> ${escapeHtml(getIstTimestamp())}`,
       '',
-      '<i>Sent from codewithdhruba.app</i>',
+      '<i>Sent from codewithdhruba.in</i>',
     ];
 
     return sendTelegramHtml(lines.join('\n'), env);
@@ -210,7 +210,7 @@ export async function sendSiteNotificationToTelegram(
       `<b>Source:</b> ${escapeHtml(source)}`,
       `<b>Time (IST):</b> ${escapeHtml(getIstTimestamp())}`,
       '',
-      '<i>Sent from codewithdhruba.app</i>',
+      '<i>Sent from codewithdhruba.in</i>',
     ];
 
     return sendTelegramHtml(lines.join('\n'), env);
