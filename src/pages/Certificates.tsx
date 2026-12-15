@@ -132,8 +132,8 @@ const Certificates = () => {
         {/* Certifications Section */}
         <div className="mb-8">
           <ScrollReveal>
-            <h4 className="text-lg sm:text-1xl font-semibold text-foreground font-hanken text-left border-b border-border pb-3 mb-2 flex items-center gap-1.5">
-              Certifications <span className="text-xs text-muted-foreground font-mono font-normal">[{certificates.length}]</span>
+            <h4 className="text-xl font-semibold text-foreground font-hanken text-left border-b border-border pb-3 mb-2 flex items-center gap-1.5">
+              Certifications <span className="text-sm sm:text-xs text-muted-foreground font-mono font-normal">[{certificates.length}]</span>
             </h4>
           </ScrollReveal>
 
@@ -151,14 +151,14 @@ const Certificates = () => {
                 >
                   <div className="overflow-hidden">
                     <ScrollReveal delay={index < 3 ? index * 0.05 : 0}>
-                      <div className="flex flex-col py-2 sm:py-3 w-full transition-all duration-300">
+                      <div className="flex flex-col py-2.5 sm:py-3 w-full transition-all duration-300">
                     <div
                       className="flex flex-col gap-1 w-full group cursor-pointer select-none"
                       onClick={() => toggleCertExpand(index)}
                     >
-                      <div className="flex items-center justify-between w-full">
+                      <div className="flex items-center justify-between gap-2 w-full">
                         <div className="flex items-center gap-2">
-                          <h3 className="text-sm sm:text-base font-bold font-outfit text-foreground tracking-wide transition-colors">
+                          <h3 className="text-[17px] sm:text-base font-bold font-outfit text-foreground tracking-wide transition-colors">
                             {cert.title}
                           </h3>
                           <div className={cn(
@@ -169,16 +169,13 @@ const Certificates = () => {
                           </div>
                         </div>
 
-                        <div className="hidden sm:block text-muted-foreground text-sm md:text-base font-hanken text-right shrink-0">
-                          {cert.date}
-                        </div>
-                        <div className="block sm:hidden text-muted-foreground text-sm md:text-base font-hanken text-right shrink-0">
+                        <div className="text-muted-foreground text-[15px] sm:text-sm md:text-base font-hanken text-right shrink-0">
                           {cert.date}
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between text-sm w-full mt-0.5">
-                        <p className="text-muted-foreground font-hanken font-medium text-sm sm:text-base leading-snug">
+                      <div className="flex items-center justify-between w-full mt-0.5">
+                        <p className="text-muted-foreground font-hanken font-medium text-[15px] sm:text-base leading-snug">
                           {cert.issuer}
                         </p>
 
@@ -191,7 +188,7 @@ const Certificates = () => {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   onClick={(e) => e.stopPropagation()}
-                                  className="text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
+                                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
                                 >
                                   Link
                                 </a>
@@ -214,12 +211,12 @@ const Certificates = () => {
                       <div className="overflow-hidden">
                         <div className="mt-4 space-y-4 border-t border-border pt-4">
                           <div>
-                            <h4 className="text-xs font-outfit font-semibold text-muted-foreground uppercase tracking-wider mb-2.5">What I've done</h4>
+                            <h4 className="text-sm sm:text-xs font-outfit font-semibold text-muted-foreground uppercase tracking-wider mb-2.5">What I've done</h4>
                             <ul className="flex flex-col gap-2">
                               {cert.details.map((detail, dIdx) => (
                                 <li key={dIdx} className="flex gap-2 items-start">
-                                  <span className="text-muted-foreground shrink-0 select-none mt-1.5 text-xs">•</span>
-                                  <span className="text-muted-foreground font-poppins text-sm sm:text-sm leading-relaxed">
+                                  <span className="text-muted-foreground shrink-0 select-none mt-1.5 text-sm sm:text-xs">•</span>
+                                  <span className="text-muted-foreground font-poppins text-[15px] sm:text-sm leading-relaxed">
                                     {detail}
                                   </span>
                                 </li>
@@ -244,6 +241,7 @@ const Certificates = () => {
                 onClick={() => setVisibleCertCount(visibleCertCount === 3 ? certificates.length : 3)}
                 text={visibleCertCount === 3 ? 'Show More Certificates' : 'Show Less Certificates'}
                 icon={null}
+                className="text-base sm:text-sm py-2 sm:py-1.5"
               />
             </ScrollReveal>
           )}
@@ -252,8 +250,8 @@ const Certificates = () => {
         {/* Achievements Section */}
         <div className="mb-6">
           <ScrollReveal>
-            <h4 className="text-lg sm:text-1xl font-semibold font-hanken text-foreground text-left border-b border-border pb-3 mb-2 flex items-center gap-1.5">
-              Contributions <span className="text-xs text-muted-foreground font-mono font-normal">[{achievements.length}]</span>
+            <h4 className="text-xl font-semibold font-hanken text-foreground text-left border-b border-border pb-3 mb-2 flex items-center gap-1.5">
+              Contributions <span className="text-sm sm:text-xs text-muted-foreground font-mono font-normal">[{achievements.length}]</span>
             </h4>
           </ScrollReveal>
 
@@ -271,14 +269,14 @@ const Certificates = () => {
                 >
                   <div className="overflow-hidden">
                     <ScrollReveal delay={index < 3 ? index * 0.05 : 0}>
-                      <div className="flex flex-col py-2 sm:py-3 w-full transition-all duration-300">
+                      <div className="flex flex-col py-2.5 sm:py-3 w-full transition-all duration-300">
                     <div
                       className="flex flex-col gap-1 w-full group cursor-pointer select-none"
                       onClick={() => toggleAchieveExpand(index)}
                     >
-                      <div className="flex items-center justify-between w-full">
+                      <div className="flex items-center justify-between gap-2 w-full">
                         <div className="flex items-center gap-2">
-                          <h3 className="text-base sm:text-lg font-bold font-outfit text-foreground tracking-wide transition-colors">
+                          <h3 className="text-lg font-bold font-outfit text-foreground tracking-wide transition-colors">
                             {achievement.title}
                           </h3>
                           <div className={cn(
@@ -289,16 +287,13 @@ const Certificates = () => {
                           </div>
                         </div>
 
-                        <div className="hidden sm:block text-muted-foreground text-sm md:text-base font-hanken text-right shrink-0">
-                          {achievement.date}
-                        </div>
-                        <div className="block sm:hidden text-muted-foreground text-sm md:text-base font-hanken text-right shrink-0">
+                        <div className="text-muted-foreground text-[15px] sm:text-sm md:text-base font-hanken text-right shrink-0">
                           {achievement.date}
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between text-sm w-full mt-0.5">
-                        <p className="text-muted-foreground font-hanken font-medium text-sm sm:text-base leading-snug">
+                      <div className="flex items-center justify-between w-full mt-0.5">
+                        <p className="text-muted-foreground font-hanken font-medium text-[15px] sm:text-base leading-snug">
                           {achievement.organization}
                         </p>
 
@@ -311,7 +306,7 @@ const Certificates = () => {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   onClick={(e) => e.stopPropagation()}
-                                  className="text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
+                                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
                                 >
                                   Link
                                 </a>
@@ -334,12 +329,12 @@ const Certificates = () => {
                       <div className="overflow-hidden">
                         <div className="mt-4 space-y-4 border-t border-border pt-4">
                           <div>
-                            <h4 className="text-xs font-outfit font-semibold text-muted-foreground uppercase tracking-wider mb-2.5">What I've done</h4>
+                            <h4 className="text-sm sm:text-xs font-outfit font-semibold text-muted-foreground uppercase tracking-wider mb-2.5">What I've done</h4>
                             <ul className="flex flex-col gap-2">
                               {achievement.details.map((detail, dIdx) => (
                                 <li key={dIdx} className="flex gap-2 items-start">
-                                  <span className="text-muted-foreground shrink-0 select-none mt-1.5 text-xs">•</span>
-                                  <span className="text-muted-foreground font-poppins text-sm sm:text-sm leading-relaxed">
+                                  <span className="text-muted-foreground shrink-0 select-none mt-1.5 text-sm sm:text-xs">•</span>
+                                  <span className="text-muted-foreground font-poppins text-[15px] sm:text-sm leading-relaxed">
                                     {detail}
                                   </span>
                                 </li>
@@ -364,6 +359,7 @@ const Certificates = () => {
                 onClick={() => setVisibleAchieveCount(visibleAchieveCount === 3 ? achievements.length : 3)}
                 text={visibleAchieveCount === 3 ? 'Show More Contributions' : 'Show Less Contributions'}
                 icon={null}
+                className="text-base sm:text-sm py-2 sm:py-1.5"
               />
             </ScrollReveal>
           )}
