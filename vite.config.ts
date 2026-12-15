@@ -1,11 +1,52 @@
+import dns from 'node:dns'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import mdx from '@mdx-js/rollup'
 
-// Custom plugin to run our Vercel API function locally
+// Custom plugin to run our Vercel API functions locally
 const apiFallback = () => ({
   name: 'api-fallback',
   configureServer(server: any) {
+    dns.setDefaultResultOrder('ipv4first')
+    server.middlewares.use('/api/contact', async (req: any, res: any) => {
+      if (req.method !== 'POST') {
+        res.statusCode = 405;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ error: 'Method Not Allowed' }));
+        return;
+      }
+
+      try {
+        const chunks: Buffer[] = [];
+        for await (const chunk of req) {
+          chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+        }
+
+        const rawBody = Buffer.concat(chunks).toString('utf-8');
+        let payload = {};
+        try {
+          payload = rawBody ? JSON.parse(rawBody) : {};
+        } catch {
+          res.statusCode = 400;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(JSON.stringify({ error: 'Invalid JSON request body.' }));
+          return;
+        }
+
+        const env = loadEnv('', process.cwd(), '');
+        const { sendContactToTelegram } = await server.ssrLoadModule('/api/_telegram.ts');
+        const result = await sendContactToTelegram(payload, env);
+
+        res.statusCode = result.status;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify(result.body));
+      } catch {
+        res.statusCode = 500;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ error: 'Failed to process contact request.' }));
+      }
+    });
+
     server.middlewares.use('/api/github', async (req: any, res: any) => {
       try {
         const { request, gql } = await import('graphql-request');

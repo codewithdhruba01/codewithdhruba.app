@@ -7,6 +7,7 @@ const Contact = () => {
     email: '',
     subject: '',
     message: '',
+    website: '',
   });
 
   useEffect(() => {
@@ -24,28 +25,28 @@ const Contact = () => {
     setStatus(null);
 
     try {
-      const response = await fetch(
-        `https://formspree.io/f/${import.meta.env.VITE_FORMSPREE_FORM_ID}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            name: formData.name,
-            email: formData.email,
-            subject: formData.subject || `Contact Form: Message from ${formData.name}`,
-            message: formData.message,
-          }),
-        }
-      );
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject || `Contact Form: Message from ${formData.name}`,
+          message: formData.message,
+          website: formData.website,
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
 
       if (response.ok) {
         setStatus('Message sent successfully!');
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', subject: '', message: '', website: '' });
         setSent(true);
       } else {
-        setStatus('Something went wrong. Please try again.');
+        setStatus(data?.error || 'Something went wrong. Please try again.');
       }
     } catch (error) {
       console.error(error);
@@ -92,6 +93,16 @@ const Contact = () => {
         {/* Centered Contact Form */}
         <ScrollReveal delay={0.1}>
           <form onSubmit={handleSubmit} className="space-y-4 w-full">
+            <input
+              type="text"
+              name="website"
+              value={formData.website}
+              onChange={handleChange}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <div>
               <label
                 htmlFor="name"
