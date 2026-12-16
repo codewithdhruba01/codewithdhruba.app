@@ -56,7 +56,7 @@ const Blog = () => {
                     <h3 className="text-lg font-semibold font-hanken text-foreground transition-colors">
                       {post.title}
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed text-[0.95rem] font-hanken">
+                    <p className="text-muted-foreground leading-relaxed text-base sm:text-[0.95rem] font-hanken">
                       {post.description}
                     </p>
 

@@ -136,7 +136,7 @@ const Hero = () => {
             />
           </div>
 
-          <div className="pb-2 md:pb-3 flex items-center gap-1.5 text-[13px] sm:text-sm font-hanken font-normal text-muted-foreground select-none">
+          <div className="pb-2 md:pb-3 flex items-center gap-1.5 text-[15px] sm:text-sm font-hanken font-normal text-muted-foreground select-none">
             <span>Kolkata, IN</span>
             <span className="h-3.5 w-[1px] bg-border" aria-hidden="true" />
             <span className="tabular-nums">{kolkataTime}</span>
@@ -273,7 +273,7 @@ const Hero = () => {
         </div>
 
         {/* Bio Section */}
-        <div className="mt-8 sm:mt-9 px-1 space-y-4 text-[15px] sm:text-[15.5px] leading-relaxed font-hanken text-muted-foreground">
+        <div className="mt-8 sm:mt-9 px-1 space-y-4 text-base sm:text-[15.5px] leading-relaxed font-hanken text-muted-foreground">
           <p>
             I&apos;m a{' '}
             <span className="text-foreground font-medium">22 Year old AI with Full-Stack Developer</span>{' '}
@@ -325,7 +325,7 @@ const Hero = () => {
               target="_blank"
               rel="noopener noreferrer"
               onMouseEnter={() => tinyTick()}
-              className="group inline-flex items-center gap-1.5 text-[15px] sm:text-[15.5px] font-normal text-foreground hover:text-foreground/65 no-underline transition-colors duration-200 mt-1"
+              className="group inline-flex items-center gap-1.5 text-base sm:text-[15.5px] font-normal text-foreground hover:text-foreground/65 no-underline transition-colors duration-200 mt-1"
             >
               <span>Twitter</span>
             </a>{' '}
@@ -333,7 +333,7 @@ const Hero = () => {
             <Link
               to="/resume"
               onMouseEnter={() => tinyTick()}
-              className="group inline-flex items-center gap-1.5 text-[15px] sm:text-[15.5px] font-normal text-foreground hover:text-foreground/65 no-underline transition-colors duration-200 mt-1"
+              className="group inline-flex items-center gap-1.5 text-base sm:text-[15.5px] font-normal text-foreground hover:text-foreground/65 no-underline transition-colors duration-200 mt-1"
             >
               <span>resume</span>
               <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 ease-out" />

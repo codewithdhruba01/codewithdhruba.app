@@ -101,7 +101,7 @@ const GitHubContributions = () => {
           <h4 className="text-2xl md:text-2xl font-extrabold text-foreground text-left font-hanken">
             GitHub Activity
           </h4>
-          <p className="text-left mt-2 text-sm font-medium poppins text-muted-foreground">
+          <p className="text-left mt-2 text-base font-medium poppins text-muted-foreground">
             <strong>codewithdhruba's</strong> coding journey over the past year
           </p>
         </ScrollReveal>

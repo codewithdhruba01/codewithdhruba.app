@@ -245,7 +245,7 @@ const GitHubPullRequests = () => {
                       setShowAll((prev) => !prev);
                       playClickSound();
                     }}
-                    className="text-sm font-hanken font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    className="text-base font-hanken font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   >
                     {showAll ? 'Show less' : `Show more (${currentList.length - 5} more)`}
                   </button>

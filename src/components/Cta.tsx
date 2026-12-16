@@ -43,18 +43,18 @@ const Cta = () => {
                         hover: { scale: 1.02 },
                         tap: { scale: 0.98 }
                       }}
-                      className="group relative flex items-center px-4 py-2 sm:px-5 sm:py-2.5 bg-card hover:bg-accent border border-border text-foreground rounded-xl transition-all duration-300 shadow-sm overflow-hidden cursor-pointer"
+                      className="group relative flex items-center px-5 py-2.5 bg-card hover:bg-accent border border-border text-foreground rounded-xl transition-all duration-300 shadow-sm overflow-hidden cursor-pointer"
                     >
                       <div className="flex items-center shrink-0">
                         <img
                           src="/assets/avaterlogo.webp"
                           alt="Avatar"
-                          className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover border border-border shadow-sm"
+                          className="w-6 h-6 rounded-full object-cover border border-border shadow-sm"
                         />
                       </div>
 
                       <motion.div
-                        className="flex items-center overflow-hidden h-5 sm:h-6"
+                        className="flex items-center overflow-hidden h-6"
                         variants={{
                           initial: { width: 0, opacity: 0, marginLeft: 0 },
                           hover: { width: "auto", opacity: 1, marginLeft: 8 }
@@ -62,14 +62,14 @@ const Cta = () => {
                         transition={{ duration: 0.4, ease: "circOut" }}
                       >
                         <div className="flex items-center gap-1.5">
-                          <Plus className="text-muted-foreground w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" strokeWidth={3} />
-                          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-muted flex items-center justify-center border border-border">
-                            <GoogleMeet className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                          <Plus className="text-muted-foreground w-3 h-3 shrink-0" strokeWidth={3} />
+                          <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center border border-border">
+                            <GoogleMeet className="w-3.5 h-3.5" />
                           </div>
                         </div>
                       </motion.div>
 
-                      <span className="font-hanken font-medium text-xs sm:text-sm whitespace-nowrap transition-colors duration-300 ml-2">
+                      <span className="font-hanken font-medium text-[15px] sm:text-sm whitespace-nowrap transition-colors duration-300 ml-2">
                         Book a Free Call
                       </span>
                     </motion.button>
@@ -78,7 +78,7 @@ const Cta = () => {
                       to="/contact"
                       text="Contact Us"
                       icon={null}
-                      className="px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-hanken font-medium rounded-xl"
+                      className="px-5 py-2.5 text-[15px] sm:text-sm font-hanken font-medium rounded-xl"
                     />
                   </div>
                 </div>
