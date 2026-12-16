@@ -2,7 +2,9 @@ If you're building in the AI space right now, you know the integration headache:
 
 As developers, we don't need another proprietary SDK; we need standard protocols. By spinning up an **MCP Server**, you expose a standardized interface - wrapping your existing databases, SaaS apps, or internal APIs into three core primitives: **Tools** (callable functions for state changes), **Resources** (contextual data payloads), and **Prompts** (curated system templates). You build the server once, and suddenly your AI agents can safely query a PostgreSQL database, fetch customer logs, or trigger CI/CD pipelines without writing spaghetti integration code.
 
-In this guide, I’m skipping the fluff and diving straight into the engineering reality of operating an MCP Server in production. We’ll break down the architecture (JSON-RPC over STDIO vs. Streamable HTTP), system prerequisites, and the exact steps to containerize and deploy your server. I'll also share battle-tested insights on scaling, security hardening (because you _really_ shouldn't expose raw SQL to an LLM), and why choosing the right runtime matters when pushing for sub-millisecond latencies under heavy multi-agent load.
+In this guide, I’m skipping the fluff and diving straight into the engineering reality of operating an MCP Server in production. We’ll break down the architecture (JSON-RPC over STDIO vs. Streamable HTTP), how the live protocol lifecycle works step-by-step, multiple real-world workflows, system prerequisites, and the exact steps to containerize and deploy your server. I'll also share battle-tested insights on scaling, security hardening (because you _really_ shouldn't expose raw SQL to an LLM), and why choosing the right runtime matters when pushing for sub-millisecond latencies under heavy multi-agent load.
+
+import { McpArchitectureWorkflow, McpTransportsWorkflow, McpRequestLifecycleWorkflow } from '../../components/ui/McpWorkflowDiagrams';
 
 ## What is an MCP Server?
 
@@ -40,26 +42,107 @@ For example, Visual Studio Code is an MCP host. When VS Code connects to a Sentr
 *   **STDIO:** the MCP server is started as a child process of the client. The client writes JSON-RPC messages to the server's STDIN and reads responses from STDOUT. This is simple and requires no network, but doesn't scale beyond one client per process.
 *   **Streamable HTTP:** the client sends MCP JSON-RPC messages via HTTP POST requests, and receives partial results via streaming responses (the "streamable" mode defined in MCP 2025-March). This allows horizontal scaling (multiple server instances behind a load balancer) and uses standard web infrastructure. (Earlier "HTTP+SSE" was replaced by Streamable HTTP in 2025.)
 
-**Core Components:** Within an MCP server, the **data layer** implements JSON-RPC calls for:
+**Core Components:** Within an MCP server, the **data layer** implements JSON-RPC 2.0 calls for:
 
-*   `server/discover` (version and capability discovery)
-*   `tools/list` and `tools/execute` for the callable tools.
-*   `resources/list` and `resources/read` for data resources.
-*   `prompts/list` and `prompts/read` for pre-configured prompt templates.
+*   `initialize` and `notifications/initialized` (protocol version & capability negotiation)
+*   `tools/list` and `tools/call` for invoking callable tools with structured arguments
+*   `resources/list` and `resources/read` for fetching read-only data resources
+*   `prompts/list` and `prompts/get` for retrieving pre-configured prompt templates
 
-At a high level, the server provides three kinds of capabilities:
+At a high level, the server provides three kinds of primitives—each controlled by a different layer of the system:
 
-1.  **Tools:** Defined actions with input/output schemas. For example, a "get\_forecast(latitude, longitude) → weather\_report" tool in a weather server, or "executeQuery(sql, params)" in a database server. The MCP client invokes a tool by name with JSON arguments.
-2.  **Resources:** Contextual data like file contents, config values, or API responses. For example, a resource might represent a CSV or a data query result. The agent can fetch resources to attach as context for prompts.
-3.  **Prompts:** Reusable prompt templates or "assistant states" packaged by the server to guide users. For instance, a GitHub server might include a prompt template for "summarize open PRs in a repository" that the assistant can use.
+1.  **Tools (Model-Controlled):** Defined actions with JSON input/output schemas (e.g., `get_forecast(latitude, longitude)` or `get_order_status(order_id)`). The LLM decides *when* to invoke a tool based on the user's question.
+2.  **Resources (Application-Controlled):** Contextual read-only data like file contents, logs, database schemas, or API payloads (`file://`, `postgres://`). The Host application decides when to attach them as prompt context.
+3.  **Prompts (User-Controlled):** Reusable prompt templates or workflow commands exposed by the server (like `/summarize-open-prs`) that the user explicitly triggers inside the Host UI.
 
-These abstractions let servers present a _curated, AI-friendly interface_. The MCP server translates the AI's JSON requests into real system actions. For example, an MCP server running in Kubernetes might interpret a tool "list\_pods" as an internal API call to the K8s API server and return the result. The protocol itself doesn't care what the server does internally – it only defines the request/response format.
+These abstractions let servers present a _curated, AI-friendly interface_. The MCP server translates the AI's JSON-RPC requests into real backend actions. For example, an MCP server running in Kubernetes might interpret a `list_pods` tool call as an internal Kubernetes API request and return structured JSON. The protocol itself doesn't care what happens internally—it strictly enforces the contract between client and server.
 
-**Mermaid Architecture Diagram:** The following illustrates a typical MCP setup. An LLM-driven assistant (host) connects via an MCP client to an MCP server. The server exposes Tools and Resources that map to backend systems (databases, APIs, etc.).
+**MCP Architecture Overview:** An AI Host creates dedicated 1:1 MCP Clients that talk across a JSON-RPC 2.0 transport bridge to your MCP Server primitives and underlying systems:
 
-![MCP Architecture Workflow](/blog/workflow1.png)
+<div className="not-prose !opacity-100 mb-8 mt-6 p-1.5 md:p-2.5 rounded-2xl bg-card border border-border backdrop-blur-md shadow-xl" style={{ opacity: 1 }}>
+  <div className="rounded-xl overflow-hidden border border-border bg-muted/40 p-2 sm:p-4" style={{ opacity: 1 }}>
+    <McpArchitectureWorkflow />
+  </div>
+</div>
 
-_Diagram: An AI assistant (Host) uses an MCP Client to communicate with the MCP Server. The server provides Tools, Resources, and Prompts, which in turn interface with enterprise systems (databases, APIs, etc.)._
+## How an MCP Server Actually Works (Under the Hood)
+
+When an AI app like Claude Desktop, Cursor, or VS Code connects to an MCP server, nothing happens by "magic"—the Host, Client, and Server follow a strict **4-stage JSON-RPC lifecycle** from startup to response delivery:
+
+<div className="not-prose !opacity-100 mb-8 mt-6 p-1.5 md:p-2.5 rounded-2xl bg-card border border-border backdrop-blur-md shadow-xl" style={{ opacity: 1 }}>
+  <div className="rounded-xl overflow-hidden border border-border bg-muted/40 p-2 sm:p-4" style={{ opacity: 1 }}>
+    <McpRequestLifecycleWorkflow />
+  </div>
+</div>
+
+### 1. Handshake & Capability Negotiation
+
+Before any tool can run, the MCP Client opens a connection and sends an `initialize` request advertising its protocol version and client features. The server replies with its supported primitives (`tools`, `resources`, `prompts`), and the client confirms readiness with a `notifications/initialized` message:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2025-03-26",
+    "capabilities": {},
+    "clientInfo": { "name": "vscode-copilot", "version": "1.0.0" }
+  }
+}
+```
+
+### 2. Capability Discovery & Schema Injection
+
+Next, the Host asks the client to call `tools/list` (and optionally `resources/list` / `prompts/list`). The MCP server responds with each tool's name, natural-language description, and strict JSON Schema. The Host injects these schemas into the LLM's system/tool context so the model knows *exact parameter names and types* before the user even sends a message.
+
+### 3. Model Invocation (`tools/call`) & Guardrails
+
+When the user asks a question requiring live data, the LLM emits a structured tool-call decision instead of guessing. The MCP Client translates that into a JSON-RPC `tools/call` request:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "get_order_status",
+    "arguments": { "order_id": 12345 }
+  }
+}
+```
+
+Inside the MCP server, your handler never trusts raw LLM output blindly:
+
+*   **Schema Validation:** Inputs are validated against Pydantic / Zod schemas before any query or API runs.
+*   **Authorization & Scope Enforcement:** The server verifies the caller's OAuth2 token or workspace/user ID (preventing cross-tenant data leaks).
+*   **Execution:** The server runs a safe parameterized query or API call and wraps the result in structured JSON.
+
+### 4. Grounded Result & Multi-Turn Chaining
+
+The server returns `{ "content": [{ "type": "text", "text": "{\"status\":\"Shipped\",\"eta\":\"2 days\"}" }] }` back to the MCP Client. The Host passes this evidence back to the LLM—if more context is needed, the LLM can chain another `tools/call` step; otherwise, it streams an accurate, grounded answer back to the user.
+
+## Transport Workflows: STDIO vs. Streamable HTTP
+
+Every JSON-RPC message travels over one of two transport workflows depending on whether your server runs locally on a developer's laptop or remotely in the cloud:
+
+<div className="not-prose !opacity-100 mb-8 mt-6 p-1.5 md:p-2.5 rounded-2xl bg-card border border-border backdrop-blur-md shadow-xl" style={{ opacity: 1 }}>
+  <div className="rounded-xl overflow-hidden border border-border bg-muted/40 p-2 sm:p-4" style={{ opacity: 1 }}>
+    <McpTransportsWorkflow />
+  </div>
+</div>
+
+### Local STDIO Workflow
+
+*   **Process Spawn:** The Host app (Claude Desktop, Cursor, VS Code) starts your MCP server as a local child process via a command like `uv run weather.py` or `npx @modelcontextprotocol/server-postgres`.
+*   **Pipe Messaging:** JSON-RPC requests flow into the process's `STDIN` and responses come back via `STDOUT` with sub-millisecond local IPC latency and zero open network ports.
+*   **Strict `STDERR` Rule:** Any debug logs or `print()` statements sent to `STDOUT` corrupt the JSON-RPC stream—always log strictly to `STDERR` or a log file.
+
+### Remote Streamable HTTP Workflow
+
+*   **Cloud Endpoint:** Clients send JSON-RPC requests as standard HTTPS `POST /mcp` requests with `Authorization: Bearer <token>` headers.
+*   **Server-Sent Events (SSE):** Long-running tools or streaming progress updates open an SSE response stream back to the client over the same HTTP transport.
+*   **Horizontal Scaling:** Multiple stateless MCP server replicas run behind a load balancer in Docker or Kubernetes, serving many concurrent agents simultaneously.
 
 ## System Requirements
 
@@ -182,19 +265,37 @@ MCP servers have been performance-tested, revealing some key insights:
 *   **Concurrency:** Ensure your server can handle concurrent calls. If using Python's asyncio, configure `asyncio.run` properly and consider worker pools.
 *   **Caching and Batching:** Where possible, cache expensive operations in the server (e.g. database queries).
 
-## Sample Workflow Scenario
+## Real-World MCP Workflows
 
-Consider a real-world example: a customer-support chatbot that helps with order inquiries. A user asks "_Where is my order #12345?_" The LLM assistant knows that order info is in the company database. It thus invokes an MCP server designed for order management. The sequence is:
+Because MCP decouples the AI Host from individual tool servers, the exact same protocol powers everything from single-tool lookups to multi-server engineering pipelines.
 
-1.  **User:** "Where is order 12345?"
-2.  **LLM (assistant) → MCP Client:** The LLM selects the `get_order_status(order_id)` tool and calls the MCP client.
-3.  **MCP Client → MCP Server:** Sends a JSON-RPC request: `tools/execute` with `{"tool": "get_order_status", "arguments": {"order_id": 12345}}`.
-4.  **MCP Server:** Receives the request, validates the schema, and runs the tool's handler. It queries the backend DB (e.g. `SELECT status FROM orders WHERE id=12345`).
-5.  **Database → MCP Server:** Returns e.g. `{"status":"Shipped"}`.
-6.  **MCP Server → Client:** Returns the result JSON with `{"status":"Shipped"}`.
-7.  **LLM:** Incorporates that into a reply: "Your order #12345 has been shipped."
+### Workflow 1: Customer Support Order Lookup (Single-Server DB Flow)
 
-![MCP Sequence Diagram](/blog/workflow2.png)
+Consider a customer-support assistant handling live order inquiries. A user asks: _“Where is my order #12345?”_ Because order records live in the company database, the assistant invokes the Orders MCP Server:
+
+1.  **User Prompt:** "Where is order 12345?" reaches the AI Host.
+2.  **LLM → MCP Client:** The model matches the query against tool schemas loaded via `tools/list` and selects `get_order_status(order_id)`.
+3.  **MCP Client → MCP Server:** Sends a JSON-RPC `tools/call` request with `{"name": "get_order_status", "arguments": {"order_id": 12345}}`.
+4.  **MCP Server Guardrails:** Validates `order_id` as a positive integer, checks customer auth scope, and runs a parameterized read-only query (`SELECT status, eta FROM orders WHERE id = $1`).
+5.  **Database → MCP Server → Client:** Returns `{"status": "Shipped", "eta": "2 days"}` over JSON-RPC.
+6.  **LLM Final Reply:** Synthesizes the verified answer: _"Your order #12345 has been shipped and is expected to arrive in 2 days."_
+
+### Workflow 2: Developer IDE Debugging (Multi-Server Orchestration)
+
+A single MCP Host (like VS Code or Cursor) can maintain multiple simultaneous MCP Client connections at once, allowing an agent to correlate context across tools in one loop:
+
+1.  **Read Error Context (`resources/read`):** The IDE attaches a failing production stack trace from the **Sentry MCP Server**.
+2.  **Inspect Recent Code Changes (`tools/call`):** The model calls `search_commits` and `get_pull_request` on the **GitHub MCP Server** to find which recent commit modified the failing function.
+3.  **Verify Schema State (`tools/call`):** The model calls `describe_table` on a read-only **PostgreSQL MCP Server** and spots a missing nullable column migration.
+4.  **Grounded Fix:** With evidence gathered from three isolated servers—without custom glue code—the AI writes the exact patch and migration fix inside your editor.
+
+### Workflow 3: Write Actions & Human-in-the-Loop Approval
+
+Not all tools are read-only. When an MCP server exposes state-changing tools—such as issuing a refund, merging a PR, or posting to a production Slack channel—production workflows add an approval boundary:
+
+1.  **LLM Proposes Action:** The model emits `tools/call` for `issue_refund(order_id=12345, amount=49.00)`.
+2.  **Host Confirmation Gate:** Before forwarding the JSON-RPC call, the Host UI prompts the user with the exact tool name and arguments (`Allow Orders MCP to issue $49.00 refund?`).
+3.  **Scoped Execution & Audit:** Once approved, the MCP Server checks OAuth2 write scopes, validates an idempotency key so retries never double-charge, logs the actor + timestamp, and returns the transaction receipt.
 
 ## Comparison of Major MCP Server Implementations
 
