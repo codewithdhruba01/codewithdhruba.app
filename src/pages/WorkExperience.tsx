@@ -18,7 +18,7 @@ const WorkExperience = () => {
                         <h2 className="text-3xl md:text-4xl font-bold font-hanken mb-3 text-foreground">
                             Work Experience
                         </h2>
-                        <p className="text-muted-foreground mt-2 text-sm md:text-base font-hanken font-medium">
+                        <p className="text-muted-foreground mt-2 text-base md:text-base font-hanken font-medium">
                             My work experiences across different companies and roles.
                         </p>
                     </div>

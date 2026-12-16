@@ -214,7 +214,7 @@ const Photos = () => {
             <h2 className="text-3xl md:text-4xl font-bold font-hanken mb-3 text-foreground">
               Gallery
             </h2>
-            <p className="text-muted-foreground mt-2 font-hanken text-sm md:text-base max-w-2xl md:mx-auto">
+            <p className="text-muted-foreground mt-2 font-hanken text-base md:text-base max-w-2xl md:mx-auto">
               A visual journey through India's diverse wildlife, <br /> capturing the beauty and mystery of nature's creatures.
             </p>
           </div>

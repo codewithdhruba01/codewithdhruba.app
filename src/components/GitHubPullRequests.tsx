@@ -123,7 +123,7 @@ const GitHubPullRequests = () => {
       <div className="max-w-[690px] mx-auto w-full px-6">
         <ScrollReveal>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <span className="text-sm sm:text-base font-semibold font-hanken text-muted-foreground">
+            <span className="text-base sm:text-base font-semibold font-hanken text-muted-foreground">
               {currentConfig.heading}
             </span>
 
@@ -144,7 +144,7 @@ const GitHubPullRequests = () => {
                           loadingTick();
                         }
                       }}
-                      className={`px-3 py-1 rounded-[7px] text-xs sm:text-sm font-hanken font-medium transition-all duration-200 cursor-pointer ${
+                      className={`px-3 py-1 rounded-[7px] text-sm sm:text-sm font-hanken font-medium transition-all duration-200 cursor-pointer ${
                         isActive
                           ? 'bg-neutral-900 text-white dark:bg-[#222226] dark:text-white shadow-sm'
                           : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200 bg-transparent'

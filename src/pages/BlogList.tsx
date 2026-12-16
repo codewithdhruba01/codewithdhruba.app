@@ -96,7 +96,7 @@ const BlogList = () => {
             <h2 className="text-3xl md:text-4xl font-bold font-hanken mb-3 text-foreground">
               Blog & Publications
             </h2>
-            <p className="text-muted-foreground mt-2 font-hanken text-sm md:text-base">
+            <p className="text-muted-foreground mt-2 font-hanken text-base md:text-base">
               Exploring the art of engineering, and the journey of building impactful tech.
             </p>
           </div>
