@@ -107,7 +107,7 @@ const GitHubContributions = () => {
         </ScrollReveal>
         <ScrollReveal className="w-full mt-8" delay={0.15}>
           {/* Graph Card */}
-          <div className="w-full border border-border bg-card rounded-lg p-4 sm:py-4 sm:px-6 shadow-lg">
+          <div className="w-full border-none bg-card rounded-lg p-4 sm:py-4 sm:px-6">
             {/* Card Header: Total Contributions + Year Selector */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
               <div className="text-sm font-hanken text-muted-foreground">
@@ -132,7 +132,7 @@ const GitHubContributions = () => {
                       playClickSound();
                     }}
                     className={`px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${year === y
-                      ? 'bg-foreground text-background shadow-sm'
+                      ? 'bg-foreground text-background'
                       : 'bg-muted text-muted-foreground hover:bg-accent hover:text-foreground'
                       }`}
                   >
