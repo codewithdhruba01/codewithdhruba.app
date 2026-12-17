@@ -15,7 +15,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
 
 import ScrollReveal from './ui/ScrollReveal';
 import DitherBanner from './ui/DitherBanner';
-import { metricUp, tinyTick } from '../lib/sounds';
+import { loadingTick, metricUp, tinyTick } from '../lib/sounds';
 import useUIStore from '../store/useUIStore';
 
 const getKolkataTime = () =>
@@ -54,6 +54,7 @@ const Hero = () => {
   };
 
   const handleCopyTerminal = () => {
+    loadingTick();
     navigator.clipboard.writeText('npx codewithdhruba');
     setCopiedTerminal(true);
     setTimeout(() => setCopiedTerminal(false), 2000);

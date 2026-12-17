@@ -31,11 +31,11 @@ export default function Gears() {
       <div className="max-w-[690px] mx-auto w-full px-6">
         {/* Page Heading */}
         <ScrollReveal>
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold font-outfit mb-3 text-foreground">
+          <div className="text-left mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold font-hanken mb-3 text-foreground">
               Tools & Extensions
             </h2>
-            <p className="text-muted-foreground mt-2 text-sm sm:text-base font-supreme">
+            <p className="text-muted-foreground mt-2 font-hanken text-base">
               VS Code extensions I use daily to speed up my workflow.
             </p>
           </div>
