@@ -30,6 +30,7 @@ import ScrollToTop from './components/common/ScrollToTop';
 import PageTransition from './components/ui/PageTransition';
 import CommandPalette from './components/CommandPalette';
 import Snowfall from './components/ui/Snowfall';
+import Loader from './components/ui/Loader';
 import useUIStore from './store/useUIStore';
 import useAppStore from './store/useAppStore';
 
@@ -84,6 +85,7 @@ const App = () => {
       <ScrollToTop />
       <SEO />
       <div className="min-h-screen bg-background text-foreground overflow-x-hidden relative">
+        <Loader />
         {isSnowfallEnabled && <Snowfall />}
         <Navbar />
         <AnimatedRoutes />
