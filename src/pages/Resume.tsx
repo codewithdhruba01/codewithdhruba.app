@@ -39,10 +39,10 @@ const Resume = () => {
   const pdfUrl = '/assets/Dhrubaraj-Resume.pdf';
 
   const googleDriveEmbedUrl =
-    'https://drive.google.com/file/d/1TgvTdHcIS5NU6A7DsnAnLPkUeR1rB693/preview';
+    'https://drive.google.com/file/d/1F4bYZ9lgLXF2qEZ9XCLXkqJntEcHAfNL/preview';
 
   const pdfDownloadUrl =
-    'https://drive.google.com/uc?export=download&id=1TgvTdHcIS5NU6A7DsnAnLPkUeR1rB693';
+    'https://drive.google.com/uc?export=download&id=1F4bYZ9lgLXF2qEZ9XCLXkqJntEcHAfNL';
 
   const onDocumentLoadSuccess = useCallback(() => {
     // Gradually remove blur after a short delay
