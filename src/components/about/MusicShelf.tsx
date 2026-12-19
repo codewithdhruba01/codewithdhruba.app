@@ -13,6 +13,8 @@ interface PlaylistTrack {
 
 const PLAYLIST_URL = 'https://open.spotify.com/playlist/7vcmvUAHBN1KU4KUQqDP03';
 const FAVORITE_ARTIST_URL = 'https://open.spotify.com/artist/4YRxDV8wJFPHPTeXepOstw';
+const FAVORITE_ARTIST_IMAGE =
+  'https://image-cdn-ak.spotifycdn.com/image/ab67616100005174adfb0b2df04b77e43b5f7375';
 
 const TRACKS: PlaylistTrack[] = [
   {
@@ -56,36 +58,36 @@ const TRACKS: PlaylistTrack[] = [
     url: 'https://open.spotify.com/track/2xLaYf6XYIFz3tuUJjELAs',
   },
   {
-    id: '0kNe3kmRFq7eKVlL15h7nb',
-    title: 'Anuvanuvuu',
-    artist: 'Sunny M.R., Arijit Singh',
-    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029daa4e57258767164ab09cac',
-    preview: 'https://p.scdn.co/mp3-preview/608af0b8c5dfbb4c1df212d2fff458164be35d3b',
-    url: 'https://open.spotify.com/track/0kNe3kmRFq7eKVlL15h7nb',
+    id: '7KvmhfB69XIb4ojiUhRjir',
+    title: 'Usey Kehna',
+    artist: 'A.R. Rahman, Nitesh Aher, Jonita Gandhi',
+    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027b7d130a7c838135415470f8',
+    preview: 'https://p.scdn.co/mp3-preview/c1e1eb16fbb7fd9fecd294c820250782fb36c336',
+    url: 'https://open.spotify.com/track/7KvmhfB69XIb4ojiUhRjir',
   },
   {
-    id: '7cLGKaJXLFpUU7Up34vVr1',
-    title: 'Tera Rastaa Chhodoon Na',
-    artist: 'Vishal-Shekhar, Anusha Mani',
-    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02dfd1ddf5b8431d6fc5210d6c',
-    preview: 'https://p.scdn.co/mp3-preview/cc7551621d1f0a77e3c9336ed0bd861deb295b6e',
-    url: 'https://open.spotify.com/track/7cLGKaJXLFpUU7Up34vVr1',
+    id: '1VoorSPoJTq6K0tObRIQOv',
+    title: 'Aitbaar',
+    artist: 'Sachin-Jigar, Faheem Abdullah',
+    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a4c7655c434eaaf5744e1989',
+    preview: 'https://p.scdn.co/mp3-preview/9f78dabf1cfc7179c94b05e535862386839dc22f',
+    url: 'https://open.spotify.com/track/1VoorSPoJTq6K0tObRIQOv',
   },
   {
-    id: '4kP69y3GKHi9tXckfgp4bK',
-    title: 'For Once In My Life',
-    artist: 'Stevie Wonder',
-    cover: 'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024629fe1633a7d9460fe1e28b',
-    preview: 'https://p.scdn.co/mp3-preview/fdd50098d238c4063a61c1057cc8587728fc5510',
-    url: 'https://open.spotify.com/track/4kP69y3GKHi9tXckfgp4bK',
+    id: '06eOCDprUTBu504KAShd1D',
+    title: 'Humsafar',
+    artist: 'AUR',
+    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02eb89d8805fbda75b49a39c45',
+    preview: 'https://p.scdn.co/mp3-preview/112bbae49d98c9debf5a73f9b1d675247cb16845',
+    url: 'https://open.spotify.com/track/06eOCDprUTBu504KAShd1D',
   },
   {
-    id: '0XwRlvv3KlOu4HWlOH34XG',
-    title: 'Lover',
-    artist: 'Diljit Dosanjh',
-    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ef759d4ae310020a06939e99',
-    preview: 'https://p.scdn.co/mp3-preview/96311034e96ad9290f55cfa9e3e9d0082f6d49fa',
-    url: 'https://open.spotify.com/track/0XwRlvv3KlOu4HWlOH34XG',
+    id: '3MC7xAf4DcyWYnYfU933rj',
+    title: 'Nazar Lagi',
+    artist: 'Goldie Sohel, Asees Kaur',
+    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a20fee3bde12a9eb259daa7a',
+    preview: 'https://p.scdn.co/mp3-preview/b2bb1d9ece4f8667adc15185e88e99118d7904c1',
+    url: 'https://open.spotify.com/track/3MC7xAf4DcyWYnYfU933rj',
   },
   {
     id: '1oHCAYOHUIrjBcizvDShgD',
@@ -96,36 +98,36 @@ const TRACKS: PlaylistTrack[] = [
     url: 'https://open.spotify.com/track/1oHCAYOHUIrjBcizvDShgD',
   },
   {
-    id: '2r32XiAWtZbT3eLUvf4pag',
-    title: 'Jee Le Zaraa',
-    artist: 'Vishal Dadlani, Ram Sampath',
-    cover: 'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e8acd7446270164f4806f9d2',
-    preview: 'https://p.scdn.co/mp3-preview/257e6cf9f34cd72b571e124ffd866df265f32c3d',
-    url: 'https://open.spotify.com/track/2r32XiAWtZbT3eLUvf4pag',
+    id: '39aHB0LHPLDZNwVhMf3DNH',
+    title: 'Tere Ishk Mein',
+    artist: 'A.R. Rahman, Arijit Singh',
+    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02cf9866d286f21348ebdfd2ec',
+    preview: 'https://p.scdn.co/mp3-preview/26c25e5128fa4d217ed753c5feff17d9686347c4',
+    url: 'https://open.spotify.com/track/39aHB0LHPLDZNwVhMf3DNH',
   },
   {
-    id: '6yvxu91deFKt3X1QoV6qMv',
-    title: 'Arabic Kuthu',
-    artist: 'Anirudh Ravichander, Jonita Gandhi',
-    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b6b3b7f26f0bc0e0197163a0',
-    preview: 'https://p.scdn.co/mp3-preview/fa5ac33ff747d7b71a99d6ad9ca4a3aaa1cc5f1b',
-    url: 'https://open.spotify.com/track/6yvxu91deFKt3X1QoV6qMv',
+    id: '0jfPsVkuCCqz8A9vDkWkMr',
+    title: 'Ve Junoon',
+    artist: 'Mithoon, Sayeed Quadri, Subodhh Sharma',
+    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02d8ab7965db50cf9f2ba1b89c',
+    preview: 'https://p.scdn.co/mp3-preview/bc10f653c58d14f9920f8bdd3a597cbb3e9ba911',
+    url: 'https://open.spotify.com/track/0jfPsVkuCCqz8A9vDkWkMr',
   },
   {
-    id: '5thVzD79BxlDTYy0LfHzvu',
-    title: 'Zaroor',
-    artist: 'Aparshakti Khurana, Savi Kahlon',
-    cover: 'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02237d1d1fd586f53a9f6b20aa',
-    preview: 'https://p.scdn.co/mp3-preview/0e95d285518b78efa81f3061bd099345193d9b90',
-    url: 'https://open.spotify.com/track/5thVzD79BxlDTYy0LfHzvu',
+    id: '2oxJR1QaLRhLMDVZGhf2y2',
+    title: 'Chann (Udta Teer)',
+    artist: 'Sachin-Jigar, Arijit Singh',
+    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02765858150b49389c64064f2c',
+    preview: 'https://p.scdn.co/mp3-preview/88f3872591713ad5733ea0cd0ce5eaa66840a4ca',
+    url: 'https://open.spotify.com/track/2oxJR1QaLRhLMDVZGhf2y2',
   },
   {
-    id: '5Wf61wso1rDW8lvhX6Ccry',
-    title: 'Ratiyaan',
-    artist: 'Hansika Pareek, Sagnik Kolay',
-    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e248dcc39f61806135554dbb',
-    preview: 'https://p.scdn.co/mp3-preview/1f1000703abfef8c26b3b30718502cb1f8481315',
-    url: 'https://open.spotify.com/track/5Wf61wso1rDW8lvhX6Ccry',
+    id: '0H2iJVgorRR0ZFgRqGUjUM',
+    title: 'Channa Mereya',
+    artist: 'Pritam, Arijit Singh',
+    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0258397d59e15b5149adf86033',
+    preview: 'https://p.scdn.co/mp3-preview/9d026b4bc13afee51e8413bf3f51494a3394f1fc',
+    url: 'https://open.spotify.com/track/0H2iJVgorRR0ZFgRqGUjUM',
   },
   {
     id: '0eCajpR75pDW0r64U6hP2x',
@@ -144,12 +146,12 @@ const TRACKS: PlaylistTrack[] = [
     url: 'https://open.spotify.com/track/1hlbywc8Jhl1FFqJxAMabE',
   },
   {
-    id: '5NdVbWjNxxzv3SMxtINLu2',
-    title: 'Nai Lagda',
-    artist: 'Vishal Mishra, Asees Kaur',
-    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022a777a3754573e85dad3e9d7',
-    preview: 'https://p.scdn.co/mp3-preview/2d5c001f32a053380b21c8820849dd7113da3d87',
-    url: 'https://open.spotify.com/track/5NdVbWjNxxzv3SMxtINLu2',
+    id: '2XrR0OYUdNHPoenxWnLmME',
+    title: 'Sanson Ki Mala',
+    artist: 'Nusrat Fateh Ali Khan',
+    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02baab79714d224a93c1917794',
+    preview: 'https://p.scdn.co/mp3-preview/7eab0576fa75189129de2494fed9c8195a084fbc',
+    url: 'https://open.spotify.com/track/2XrR0OYUdNHPoenxWnLmME',
   },
   {
     id: '08GYLNhKthS3arMdXsveRI',
@@ -223,8 +225,13 @@ export const MusicShelf = () => {
           onMouseEnter={() => tinyTick()}
           className="group inline-flex items-center gap-1.5 text-foreground/95 hover:text-foreground no-underline transition-colors"
         >
-          <span className="w-[17px] h-[17px] rounded-[4px] bg-[#d9483b] text-white text-[10px] font-bold inline-flex items-center justify-center align-middle shadow-xs transition-transform duration-200 ease-out group-hover:-rotate-12 group-hover:scale-110">
-            A
+          <span className="w-[17px] h-[17px] rounded-[4px] overflow-hidden bg-muted border border-black/10 dark:border-white/10 inline-flex items-center justify-center align-middle shadow-xs transition-transform duration-200 ease-out group-hover:-rotate-12 group-hover:scale-110">
+            <img
+              src={FAVORITE_ARTIST_IMAGE}
+              alt="Arijit Singh"
+              className="w-full h-full object-cover"
+              loading="lazy"
+            />
           </span>
           <span className="text-foreground font-medium group-hover:opacity-80 transition-opacity">
             Arijit Singh
@@ -240,7 +247,7 @@ export const MusicShelf = () => {
           target="_blank"
           rel="noopener noreferrer"
           onMouseEnter={() => tinyTick()}
-          className="text-[#d9483b] dark:text-[#f06458] no-underline hover:opacity-80 transition-opacity"
+          className="text-[#059669] dark:text-[#00DC82] no-underline hover:opacity-80 transition-opacity"
         >
           Spotify playlist
         </a>

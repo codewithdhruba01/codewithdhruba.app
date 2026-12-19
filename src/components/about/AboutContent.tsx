@@ -33,7 +33,7 @@ const TechTrigger = ({ label, href, badgeClassName, icon }: TechTriggerProps) =>
 );
 
 const EDITORIAL_LINK_CLS =
-  'text-[#d9483b] dark:text-[#f06458] no-underline hover:opacity-80 transition-opacity';
+  'text-[#059669] dark:text-[#00DC82] no-underline hover:opacity-80 transition-opacity';
 
 export const AboutContent = () => {
   return (
