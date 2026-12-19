@@ -7,6 +7,7 @@ import NextJs from '../svgs/NextJs';
 import NodeJs from '../svgs/NodeJs';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../ui/tooltip';
 import { tinyTick } from '../../lib/sounds';
+import { MusicShelf } from './MusicShelf';
 
 interface TechTriggerProps {
   label: string;
@@ -236,6 +237,8 @@ export const AboutContent = () => {
           For me, open source is not just about writing code. It&apos;s also about learning from other developers, sharing
           knowledge, and becoming part of a community.
         </p>
+
+        <MusicShelf />
 
         <h3 className="text-base sm:text-[17px] font-semibold font-hanken text-foreground pt-4">
           What I&apos;m Doing Today
