@@ -7,7 +7,7 @@ export default function AboutMe() {
   return (
     <section
       id="about"
-      className="min-h-screen bg-background text-foreground pt-28 md:pt-36 pb-16"
+      className="min-h-screen bg-background text-foreground pt-20 md:pt-28 pb-16"
     >
       <div className="max-w-[690px] mx-auto w-full px-6 flex flex-col gap-6 md:gap-10">
         <ScrollReveal delay={0.1}>
